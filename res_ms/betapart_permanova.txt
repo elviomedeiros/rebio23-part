@@ -1,0 +1,72 @@
+
+=== PERMANOVA ENTRE RIACHOS (Dry) - TURNOVER (beta.sim) ===
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = bp$beta.sim ~ rio_fator, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)  
+Model     1   0.2905 0.09183 4.3479  0.011 *
+Residual 43   2.8730 0.90817                
+Total    44   3.1635 1.00000                
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== PERMANOVA ENTRE RIACHOS (Dry) - NESTEDNESS (beta.sne) ===
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = bp$beta.sne ~ rio_fator, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)
+Model     1   0.0480 0.01583 0.6919  0.484
+Residual 43   2.9835 0.98417              
+Total    44   3.0315 1.00000              
+
+=== PERMANOVA ENTRE RIACHOS (Wet) - TURNOVER (beta.sim) ===
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = bp$beta.sim ~ rio_fator, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)
+Model     1  0.04842 0.02534 1.1178  0.428
+Residual 43  1.86277 0.97466              
+Total    44  1.91119 1.00000              
+
+=== PERMANOVA ENTRE RIACHOS (Wet) - NESTEDNESS (beta.sne) ===
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = bp$beta.sne ~ rio_fator, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)  
+Model     1  0.21447 0.07087 3.2799  0.084 .
+Residual 43  2.81170 0.92913                
+Total    44  3.02617 1.00000                
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== PERMANOVA SAZONAL (DRY vs WET) - TURNOVER (beta.sim) ===
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = bp_tot$beta.sim ~ estacao_fator, permutations = 999)
+         Df SumOfSqs      R2      F Pr(>F)    
+Model     1   0.8312 0.14074 14.414  0.001 ***
+Residual 88   5.0747 0.85926                  
+Total    89   5.9059 1.00000                  
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+=== PERMANOVA SAZONAL (DRY vs WET) - NESTEDNESS (beta.sne) ===
+Permutation test for adonis under reduced model
+Permutation: free
+Number of permutations: 999
+
+adonis2(formula = bp_tot$beta.sne ~ estacao_fator, permutations = 999)
+         Df SumOfSqs       R2       F Pr(>F)
+Model     1  -0.1459 -0.02468 -2.1199      1
+Residual 88   6.0576  1.02468               
+Total    89   5.9117  1.00000               

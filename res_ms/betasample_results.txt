@@ -1,0 +1,8 @@
+Dataset	Sites_sub	SIM_mean	SIM_sd	SNE_mean	SNE_sd	SOR_mean	SOR_sd	Turnover_pct
+Total	18	0.689	0.047	0.182	0.045	0.872	0.008	79.1
+Dry	18	0.733	0.029	0.151	0.029	0.884	0.006	82.9
+Wet	18	0.584	0.053	0.263	0.052	0.848	0.007	68.9
+Barro Branco (Dry)	18	0.73	0	0.146	0	0.876	0	83.4
+Barro Branco (Wet)	18	0.595	0	0.266	0	0.861	0	69.1
+Caiana (Dry)	18	0.713	0.025	0.168	0.026	0.882	0.006	80.9
+Caiana (Wet)	18	0.564	0.049	0.27	0.047	0.834	0.006	67.6
