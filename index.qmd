@@ -847,16 +847,16 @@ m_wide_s <- m_wide_s[match(row_order, m_wide_s$Variable), ]
 m_wide_s
 ```
 
-A Análise de Componentes Principais (PCA) aplicada aos dados espaciais (Figura 3) e temporais explicaram 38,6% da variação total dos dados, sendo 23,2% no primeiro eixo (Dim1) e 15,4% no segundo eixo (Dim2). A distribuição das UAs no espaço da ordenação indicou clara diferenciação entre os riachos. Quando analisada a escala espacial (Figura 3), no Barro Branco, as unidades amostrais apresentaram forte associação a elevação, lama e, principalmente, as estruturas como algas, macrófitas, liteira, detritos, grama e cobertura vegetal. O Caiana, por sua vez, mostrou-se associada a variáveis que podem afetar suas características, como maior associação ao pH, a areia, a maior velocidade da água e a profundidade. Apesar desta diferenciação, verificou-se a sobreposição entre as elipses dos grupos, indicando que os riachos compartilham parte das variáveis ambientais. Por outro lado, ao avaliar a variação temporal (Figura 4), as elipses estão sobrepostas, indicando ausência de uma separação visual nítida entre as amostras quando analisadas por períodos. A PERMANOVA indicou diferenças significativas nas características ambientais entre os riachos Caiana e Barro Branco (pseudo-F~1,86~ = 8,4; R² = 0,082; *p* = 0,001). Em relação à variação temporal, embora a PCA não tenha evidenciado uma clara separação visual entre as UAs nos períodos seco e chuvoso, a PERMANOVA detectou diferenças significativas entre os períodos (pseudo-F~1,86~ = 4,2; R² = 0,041; *p* = 0,006). Também foi identificada interação entre os períodos de amostragem e os riachos (pseudo-F~1,86~ = 2,76; R² = 0,027; *p* = 0,036), indicando que o período sobre as variáveis ambientais diferiram. O modelo completo explicou aproximadamente 15,19% da variação total dos dados, enquanto 84,80% corresponderam à variação residual.
+A Análise de Componentes Principais (PCA) aplicada aos dados espaciais (@fig-hab_PCA_riachos) e temporais explicaram 38,6% da variação total dos dados, sendo 23,2% no primeiro eixo (Dim1) e 15,4% no segundo eixo (Dim2). A distribuição das UAs no espaço da ordenação indicou clara diferenciação entre os riachos. Quando analisada a escala espacial (@fig-hab_PCA_riachos), no Barro Branco, as unidades amostrais apresentaram forte associação a elevação, lama e, principalmente, as estruturas como algas, macrófitas, liteira, detritos, grama e cobertura vegetal. O Caiana, por sua vez, mostrou-se associada a variáveis que podem afetar suas características, como maior associação ao pH, a areia, a maior velocidade da água e a profundidade. Apesar desta diferenciação, verificou-se a sobreposição entre as elipses dos grupos, indicando que os riachos compartilham parte das variáveis ambientais. Por outro lado, ao avaliar a variação temporal (@fig-hab_PCA_periodos), as elipses estão sobrepostas, indicando ausência de uma separação visual nítida entre as amostras quando analisadas por períodos. A PERMANOVA indicou diferenças significativas nas características ambientais entre os riachos Caiana e Barro Branco (pseudo-F~1,86~ = 8,4; R² = 0,082; *p* = 0,001). Em relação à variação temporal, embora a PCA não tenha evidenciado uma clara separação visual entre as UAs nos períodos seco e chuvoso, a PERMANOVA detectou diferenças significativas entre os períodos (pseudo-F~1,86~ = 4,2; R² = 0,041; *p* = 0,006). Também foi identificada interação entre os períodos de amostragem e os riachos (pseudo-F~1,86~ = 2,76; R² = 0,027; *p* = 0,036), indicando que o período sobre as variáveis ambientais diferiram. O modelo completo explicou aproximadamente 15,19% da variação total dos dados, enquanto 84,80% corresponderam à variação residual.
 
-```{r ENV-PCA_fviz}
+```{r ENV-PCA_riachos}
 #| eval: false
 #| warning: false
 #| message: false
 #| results: hide
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Environment data PCA - fviz"
+#| code-summary: "Code: Environment data PCA_riachos"
 
 #PCA fviz package----
 #browseURL("https://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/112-pca-principal-component-analysis-essentials/")
@@ -967,7 +967,6 @@ colnames(t_grps)
 set.seed(123)
 # Escolhendo variável categorica
 my.cont.var <- t_grps$Rio
-my.cont.var
 # Color individuals by the continuous variable
 fviz_pca_ind(
   pca,
@@ -998,6 +997,7 @@ fviz_pca_biplot(pca, repel = TRUE,
                 col.ind = "#696969"  #individuals color
 )
 
+# PCA com elipse colorida
 fviz_pca_biplot(pca,
                 col.ind = my.cont.var, palette = "jco",
                 addEllipses = TRUE, ellipse.type = "t", #t-distribution confidence ellipses",
@@ -1005,7 +1005,8 @@ fviz_pca_biplot(pca,
                 shape.ind = my.cont.var,
                 label = "var",
                 col.var = "black", repel = TRUE,
-                legend.title = "Species") +
+                legend.title = "Stream") +
+  ggtitle(NULL) +
   scale_color_manual(values = c(
     "#1B9E77",
     "#D95F02",
@@ -1021,7 +1022,7 @@ fviz_pca_biplot(pca,
 
 ### FILTRANDO AS VARIÁVEIS
 var_coord <- pca$var$coord[,1:2]
-keep_vars <- apply(abs(var_coord) > 0.5,1,any)
+keep_vars <- apply(abs(var_coord) > 0.2,1,any)
 vars_to_keep <- rownames(var_coord)[keep_vars]
 pca_filt <- pca
 pca_filt$var$coord    <- pca$var$coord[vars_to_keep,,drop=FALSE]
@@ -1029,88 +1030,287 @@ pca_filt$var$cos2     <- pca$var$cos2[vars_to_keep,,drop=FALSE]
 pca_filt$var$contrib  <- pca$var$contrib[vars_to_keep,,drop=FALSE]
 
 ### AJUSTE MANUAL DAS COORDENADAS DOS VETORES
-var_coords <- as.data.frame(pca_filt$var$coord)
-var_coords$Dim.1 <- var_coords$Dim.1*4.2
-var_coords$Dim.2 <- var_coords$Dim.2*4.2
 
-## Caso queira editar manualmente
-#fix(var_coords) #nomes das colunas
-#write.table(var_coords,"coords_var.txt")
-
-var_coords <- read.table("coords_var.txt",
-                         header=TRUE,
-                         row.names=1)
-
-### AJUSTE MANUAL DOS INDIVÍDUOS
-ind_coords <- as.data.frame(pca_filt$ind$coord)
-
-## Caso queira editar manualmente
-#fix(ind_coords) #nomes das linhas
-#write.table(ind_coords,"coords_ind.txt")
-
-ind_coords <- read.table("coords_ind.txt",
-                         header=TRUE,
-                         row.names=1)
+# Cria uma tabela SEPARADA apenas para as posições dos rótulos
+label_coords <- as.data.frame(pca_filt$var$coord)
+# Multiplica APENAS a posição do texto (as setas continuam intactas no pca_filt)
+label_coords <- label_coords * 2.0
+label_coords <- label_coords * 2.0
+# Se quiser ajustar pontos específicos manualmente
+#fix(label_coords) #nomes das colunas
+#write.table(label_coords,"res/coords_lab.txt")
+label_coords <- read.table("res/coords_lab.txt",
+                           header=TRUE,
+                           row.names=1)
 
 # GRÁFICO FINAL
 
-library(factoextra)
-library(ggplot2)
-
-t_grps$Ref_site <- as.factor(t_grps$Ref_site)
-
-#png("fig-hab_PCA_fviz.png", width=11, height=9, units="in", res=400)
-
-library(ggplot2)
-
-ggplot() +
-  
-  geom_hline(yintercept = 0, linetype = 2) +
-  geom_vline(xintercept = 0, linetype = 2) +
-  
-  geom_point(
-    data = ind_coords,
-    aes(Dim.1, Dim.2, shape = t_grps$Ref_site),
-    size = 3,
-    colour = "black"
-  ) +
-  
-  geom_segment(
-    data = var_coords,
-    aes(x = 0, y = 0,
-        xend = Dim.1,
-        yend = Dim.2),
-    colour = "red",
-    arrow = arrow(length = unit(0.25,"cm"))
-  ) +
-  
+#png("res/fig-hab_PCA_riachos.png", width = 9, height = 7.5, units = "in", res = 300)
+fviz_pca_biplot(pca_filt,
+                col.ind = my.cont.var, palette = "jco",
+                addEllipses = TRUE, ellipse.type = "t",
+                ellipse.level = 0.95,
+                shape.ind = my.cont.var,
+                label = "none",
+                col.var = "black",
+                legend.title = "Riachos"
+) +
+  # Adiciona os rótulos nas posições customizadas da tabela label_coords
   geom_text(
-    data = transform(
-      var_coords,
-      nudge_y = ifelse(Dim.2 >= 0, 0.25, -0.25)
-    ),
-    aes(
-      x = Dim.1,
-      y = Dim.2 + nudge_y,
-      label = rownames(var_coords)
-    ),
-    colour = "red",
-    size = 4,
-    nudge_x = 0.19
-  ) +
-  
-  scale_shape_manual(values = c(15,16,0,1,2,17)) +
-  
-  labs(
-    x = paste0("Dim1 (", round(pca$eig[1,2],1), "%)"),
-    y = paste0("Dim2 (", round(pca$eig[2,2],1), "%)"),
-    shape = "Sites"
-  ) +
-  
-  coord_equal() +
-  theme_minimal()
-
+    data = label_coords,
+    aes(x = Dim.1, y = Dim.2, label = rownames(label_coords)),
+    color = "black",
+    size = 5) +
+  ggtitle(NULL) +
+  scale_color_manual(values = c("#1B9E77", "#D95F02", "#7570B3", "#E7298A")) +
+  scale_fill_manual(values = c("darkcyan", "orange", "#7570B3", "#E7298A")) +
+  scale_shape_manual(values = c(
+    16, # circle
+    17, # triangle
+    15, # square
+    18  # diamond
+  )) +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 11),
+    legend.title = element_text(size = 14),
+    legend.text = element_text(size = 13)
+  )
 #dev.off()
+
+```
+
+```{r ENV-PCA_períodos}
+#| eval: false
+#| warning: false
+#| message: false
+#| results: hide
+#| code-fold: true
+#| code-overflow: wrap
+#| code-summary: "Code: Environment data PCA_períodos"
+
+#PCA fviz package----
+#browseURL("https://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/112-pca-principal-component-analysis-essentials/")
+
+#ORGANIZANDO DADOS----
+
+dev.off()
+rm(list=ls(all=TRUE))
+cat("\014")
+
+t_grps <- read.csv("res/t_grps.csv",
+                   sep = ";", dec = ".",
+                   row.names = 1,
+                   header = TRUE,
+                   na.strings = NA)
+m_hab_trns <- read.csv("res/m_hab_trns.csv",
+                       sep = ";", dec = ".",
+                       row.names = 1,
+                       header = TRUE,
+                       na.strings = NA)
+
+#PCA----
+
+library("FactoMineR")
+library("factoextra")
+
+pca <- PCA(m_hab_trns, scale.unit = TRUE, ncp = 5, graph = TRUE)
+print(pca)
+
+eig.val <- get_eigenvalue(pca)
+eig.val
+
+#sink(file = "res/cor_matrix.txt", append = FALSE)
+pca$var$cor
+#sink()
+
+fviz_eig(pca, addlabels = TRUE, ylim = c(0,30))
+
+var <- get_pca_var(pca)
+var
+
+fviz_pca_var(pca, col.var = "black")
+
+library("corrplot")
+corrplot(var$cos2, is.corr=FALSE)
+
+fviz_cos2(pca, choice = "var", axes = 1:2)
+
+fviz_pca_var(pca, col.var = "cos2",
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE # Avoid text overlapping
+)
+
+fviz_pca_var(pca, alpha.var = "cos2")
+
+corrplot(var$contrib, is.corr=FALSE)
+
+fviz_contrib(pca, choice = "var", axes = 1, top = 10)
+fviz_contrib(pca, choice = "var", axes = 2, top = 10)
+fviz_contrib(pca, choice = "var", axes = 1:2, top = 10)
+
+fviz_pca_var(pca, col.var = "contrib",
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07")
+)
+fviz_pca_var(pca, alpha.var = "contrib")
+
+##GROUPING BY KMEANS----
+
+set.seed(123)
+res.km <- kmeans(var$coord, centers = 3, nstart = 25)
+grp <- as.factor(res.km$cluster)
+# Color variables by groups
+fviz_pca_var(pca, col.var = grp,
+             palette = c("#0073C2FF", "#EFC000FF", "#868686FF"),
+             legend.title = "Cluster")
+
+ind <- get_pca_ind(pca)
+ind
+ind$contrib
+
+##BIPLOTS----
+
+fviz_pca_ind(pca)
+
+fviz_pca_ind(pca, col.ind = "cos2",
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE #avoid text overlapping (slow if many points)
+)
+
+fviz_pca_ind(pca, pointsize = "cos2",
+             pointshape = 21, fill = "#E7B800",
+             repel = TRUE #avoid text overlapping (slow if many points)
+)
+
+fviz_pca_ind(pca, col.ind = "cos2", pointsize = "cos2",
+             gradient.cols = c("#00AFBB", "#E7B800", "#FC4E07"),
+             repel = TRUE #avoid text overlapping (slow if many points)
+)
+
+fviz_cos2(pca, choice = "ind")
+
+fviz_contrib(pca, choice = "ind", axes = 1:2)
+
+# Create a random continuous variable of length 23,
+# Same length as the number of active individuals in the PCA
+t_grps <- t_grps[rownames(pca$ind$coord), ]
+colnames(t_grps)
+set.seed(123)
+# Escolhendo variável categorica
+my.cont.var <- t_grps$Periodo
+my.cont.var[my.cont.var == "seco"] <- "Seco"
+my.cont.var[my.cont.var == "chuvoso"] <- "Chuvoso"
+# Color individuals by the continuous variable
+fviz_pca_ind(
+  pca,
+  habillage = my.cont.var,
+  palette = c("blue", "yellow", "red", "pink"),
+  repel = FALSE
+)
+
+fviz_pca_ind(pca,
+             geom.ind = "point", #show points only (nbut not "text")
+             col.ind = as.factor(my.cont.var), #color by groups
+             palette = "grey",
+             addEllipses = TRUE, #concentration ellipses
+             legend.title = "Groups"
+)
+
+length(unique(my.cont.var))
+fviz_pca_ind(pca,
+             geom.ind = "point",
+             col.ind = my.cont.var,
+             palette = "grey",
+             addEllipses = TRUE, ellipse.type = "confidence",
+             mean.point = TRUE,
+             legend.title = "Groups")
+
+fviz_pca_biplot(pca, repel = TRUE,
+                col.var = "#2E9FDF", #variables color
+                col.ind = "#696969"  #individuals color
+)
+
+# PCA com elipse colorida
+fviz_pca_biplot(pca,
+                col.ind = my.cont.var, palette = "jco",
+                addEllipses = TRUE, ellipse.type = "t", #t-distribution confidence ellipses",
+                ellipse.level = 0.95,
+                shape.ind = my.cont.var,
+                label = "var",
+                col.var = "black", repel = TRUE,
+                legend.title = "Stream") +
+  ggtitle(NULL) +
+  scale_color_manual(values = c(
+    "#1B9E77",
+    "#D95F02",
+    "#7570B3",
+    "#E7298A"
+  )) +
+  scale_shape_manual(values = c(
+    16, # circle
+    17, # triangle
+    15, # square
+    18  # diamond
+  ))
+
+### FILTRANDO AS VARIÁVEIS
+var_coord <- pca$var$coord[,1:2]
+keep_vars <- apply(abs(var_coord) > 0.2,1,any)
+vars_to_keep <- rownames(var_coord)[keep_vars]
+pca_filt <- pca
+pca_filt$var$coord    <- pca$var$coord[vars_to_keep,,drop=FALSE]
+pca_filt$var$cos2     <- pca$var$cos2[vars_to_keep,,drop=FALSE]
+pca_filt$var$contrib  <- pca$var$contrib[vars_to_keep,,drop=FALSE]
+
+### AJUSTE MANUAL DAS COORDENADAS DOS VETORES
+
+# Cria uma tabela SEPARADA apenas para as posições dos rótulos
+label_coords <- as.data.frame(pca_filt$var$coord)
+# Multiplica APENAS a posição do texto (as setas continuam intactas no pca_filt)
+label_coords <- label_coords * 2.0
+label_coords <- label_coords * 2.0
+# Se quiser ajustar pontos específicos manualmente
+#fix(label_coords) #nomes das colunas
+#write.table(label_coords,"res/coords_lab.txt")
+label_coords <- read.table("res/coords_lab.txt",
+                           header=TRUE,
+                           row.names=1)
+
+# GRÁFICO FINAL
+
+#png("res/fig-hab_PCA_periodo.png", width = 9, height = 7.5, units = "in", res = 300)
+fviz_pca_biplot(pca_filt,
+                col.ind = my.cont.var, palette = "jco",
+                addEllipses = TRUE, ellipse.type = "t",
+                ellipse.level = 0.95,
+                shape.ind = my.cont.var,
+                label = "none",
+                col.var = "black",
+                legend.title = "Período"
+) +
+  # Adiciona os rótulos nas posições customizadas da tabela label_coords
+  geom_text(
+    data = label_coords,
+    aes(x = Dim.1, y = Dim.2, label = rownames(label_coords)),
+    color = "black",
+    size = 5) +
+  ggtitle(NULL) +
+  scale_color_manual(values = c("#1B9E77", "#D95F02", "#7570B3", "#E7298A")) +
+  scale_fill_manual(values = c("darkcyan", "orange", "#7570B3", "#E7298A")) +
+  scale_shape_manual(values = c(
+    16, # circle
+    17, # triangle
+    15, # square
+    18  # diamond
+  )) +
+  theme(
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 11),
+    legend.title = element_text(size = 14),
+    legend.text = element_text(size = 13)
+  )
+#dev.off()
+
 ```
 
 ```{r ENV-PCA_PERMANOVA}
@@ -1412,9 +1612,9 @@ adonis2(m_trab ~ Periodo*Rio, data = t_grps,
 
 O presente estudo registrou 56 táxons pertencentes aos grupos Rotifera, Cladocera e Copepoda, distribuídos entre os riachos Barro Branco e Caiana, durante os períodos seco e chuvoso (Tabela 2). No total, foram contabilizadas 39 espécies de Rotifera, 12 de Cladocera e 4 de Copepoda, incluindo estágios juvenis, como náuplios e copepoditos. Foram identificadas 14 famílias de Rotifera, sendo Lecanidae a mais representativa em ambos os períodos amostrais, com 15 espécies registradas. Lepadellidae e Synchaetidae apresentaram 4 espécies, seguidas por Brachionidae e Mytilinidae, com 3 espécies cada. As demais famílias não apresentaram mais do que 3 espécies. Considerando ambos os riachos e períodos, Bdelloidea foi o táxon mais abundante, com um total de 6.194 indivíduos, seguido pelas espécies *Lecane curvicornis* (Murray, 1913) (626 indivíduos), *Platyias quadricornis* (Ehrenberg, 1832) (391 indivíduos), *Brachionus patulus* Müller, 1786 (227 indivíduos) e *Lecane luna* (Müller, 1776) (206 indivíduos). Com exceção de *B. patulus*, todas as espécies citadas anteriormente apresentaram 100% de frequência de ocorrência. O mesmo padrão foi observado para *Lecane bulla* (Gosse, 1851), *Lecane cornuta* (Müller, 1786), *Lecane crepida* Harring, 1914, *Lecane leontina* (Turner, 1892), *Lecane lunaris* (Ehrenberg, 1832) e *Testudinella patina* (Hermann, 1783).
 
-Dentre os Cladocera, Chydoridae foi a a família com maior riqueza encontrada, totalizando 5 espécies, seguida por Macrothricidae, com 3 espécies e Sididae, com 2 espécies. *Alonella dadayi* Birge, 1910 foi a espécie mais representativa, com 1.051 indivíduos e 100% de frequência de ocorrência. Já *Chydorus sp*. apresentou 836 indivíduos, embora tenha ocorrido em apenas 75,0% das UAs. As espécies *Macrothrix mira* Smirnov 1982 *Ilyocryptus spinifer* Herrick, 1882 também apresentaram frequência de ocorrência de 100%.
+Dentre os Cladocera, Chydoridae foi a a família com maior riqueza encontrada, totalizando 5 espécies, seguida por Macrothricidae, com 3 espécies e Sididae, com 2 espécies. *Alonella dadayi* Birge, 1910 foi a espécie mais representativa, com 1.051 indivíduos e 100% de frequência de ocorrência. Já *Chydorus sp*. apresentou 836 indivíduos, embora tenha ocorrido em apenas 75,0% das UAs. As espécies *Macrothrix paulensis* (Sars, 1900) *Ilyocryptus spinifer* Herrick, 1882 também apresentaram frequência de ocorrência de 100%.
 
-Em relação aos Copepoda, foram identificadas duas famílias, Cyclopidae (Cyclopoida) com 3 espécies e Diaptomidae (Calanoida) com 1 espécie. *Paracyclops* sp. e *Mesocyclops* sp. foram os únicos táxons a apresentarem frequência de ocorrência de 100%, com 231 e 141 indivíduos registrados, respectivamente. Estágios juvenis de nauplius e copepodito foram os mais comuns nesse grupo, ocorrendo em 100% dos pontos amostrados, com um total de 2.433 e 4.061 indivíduos, respectivamente.
+Em relação aos Copepoda, foram identificadas duas famílias, Cyclopidae (Cyclopoida) com 3 espécies e Diaptomidae (Calanoida) com 1 espécie. *Paracyclops* sp. e *Mesocyclops* sp. foram os únicos táxons a apresentarem frequência de ocorrência de 100%, com 231 e 141 indivíduos registrados, respectivamente. Estágios juvenis de nauplius e copepodito foram os mais comuns nesse grupo, ocorrendo em 100% das unidades amostrais, com um total de 2.433 e 4.061 indivíduos, respectivamente.
 
 ```{r COMM-STR}
 #| eval: false
@@ -1875,7 +2075,7 @@ round(summary_table[order(summary_table$Mean, decreasing = FALSE), ], 2)
 #summary_table
 ```
 
-A curva de rarefação (@fig-rare1) mostrou que, embora o riacho Caiana tenha apresentado maior riqueza de táxons, o Barro Branco apresentaria um ligeiro aumento no número de espécies se o esforço amostral fosse ampliado, conforme indicado pela extrapolação. Estes resultados são confirmados pelo índice de Chao, que estimou uma riqueza extrapolada para o Barro Branco de 58 (±8,87) espécies, comparado as 54 (±4,33) espécies para o Caiana.
+A curva de rarefação (@fig-rare1) mostrou que, embora o riacho Caiana tenha apresentado maior riqueza de táxons, o Barro Branco apresentaria um ligeiro aumento no número de espécies se o esforço amostral fosse ampliado, conforme indicado pela extrapolação. Estes resultados são confirmados pelo índice de Chao, que estimou uma riqueza extrapolada para o Barro Branco de 58 (±8,87) espécies, comparado às 54 (±4,33) espécies para o Caiana.
 
 ```{r COMM-ACCUMCURV}
 #| eval: false
@@ -2751,7 +2951,7 @@ Os diagramas de Venn (fig e fig) revelaram a distribuição da riqueza de táxon
 
 A frequência de ocorrência (F.O.) dos táxons registrados nos riachos Barro Branco e Caiana evidenciou diferenças na distribuição da comunidade zooplanctônica entre os períodos seco e chuvoso, conforme apresentado na **Tabela**. Entre os Rotifera, Bdelloidea apresentou os maiores valores de frequência de ocorrência em ambos os riachos, tanto no período seco (55,22% no Barro Branco e 30,93% no Caiana) quanto no período chuvoso (100,00% e 90,19%, respectivamente). Entre os demais táxons, destacaram-se as espécies *Lecane bulla* (Gosse, 1851) no Barro Branco (3,33%) e *Polyarthra bicerca* Wulfert, 1956 (1,33%) no Caiana durante o período seco. No período chuvoso, foram registradas *Lecane curvicornis* (Murray, 1913), com 22,74% no Caiana, e *Platyias quadricornis*, com 9,78% no Barro Branco.
 
-Foram registradas baixa frequência de ocorrência entre os taxóns de Cladocera no período seco. *Alonella dadayi* Birge, 1910 obteve maior representativida de F.O no período seco (0,78% no Barro Branco e 0,48% no Caiana), enquanto no período chuvoso, ocorreu em 47,56% das UAs do Barro Branco. Ainda no período chuvoso, *Chydorus* sp. apresentou frequência de ocorrência de 27,94% no Barro Branco e 12,26% no Caiana, seguido por *Disparalona lucianae* Sousa, Elmoor-Loureiro, Mugnai, Panarelli & Paggi 2018 com alta incidência no Barro Branco (9,39%) e pelas espécies *Macrothrix laticornis* (Jurine, 1820) (8,59%) e *Diaphanosoma birgei* Korínek, 1981 no Caiana (8,59% e 12,81%, respectivamente).
+Foram registradas baixa frequência de ocorrência entre os taxóns de Cladocera no período seco. *Alonella dadayi* Birge, 1910 obteve maior representativida de F.O no período seco (0,78% no Barro Branco e 0,48% no Caiana), enquanto no período chuvoso, ocorreu em 47,56% das UAs do Barro Branco. Ainda no período chuvoso, *Chydorus* sp. apresentou frequência de ocorrência de 27,94% no Barro Branco e 12,26% no Caiana, seguido por *Disparalona lucianae* Sousa, Elmoor-Loureiro, Mugnai, Panarelli & Paggi 2018 com alta incidência no Barro Branco (9,39%) e pelas espécies *Macrothrix laticornis* (Jurine, 1820) (8,59%) e *Diaphanosoma birgei* Korínek, 1981 no Caiana (8,59% e 12,81%, respectivamente).
 
 Em relação aos Copepoda, *Paracyclops* sp. apresentou as maior frequência em ambos os períodos, especialmente durante o período chuvoso no Barro Branco (6,44%). Estágios naupliares e copepoditos também apresentaram alta frequência de ocorrência. A maior incidência de nauplius ocorreu no Caiana durante o período seco (40,89%), enquanto Copepodito é registrado em 100% das unidades amostrais do Barro Branco no período chuvoso.
 
@@ -3821,15 +4021,13 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 # Figuras e Tabelas {.unnumbered}
 
-@fig-mapa: Mapa da área de influência da REBIO Guaribas localizada no município de Mamanguape. Fonte: @inpe2022 e @mapbiomas2026 (Site 1 06°43'06"S and 35°10'54"W; Site 2 06°42'38"S and 35°10'38"W; Site 3 06°43'06"S and 35°10'54"W; Site 4 06°41'46"S and 35°10'36"W; Site 5 06°40'56"S and 35°10'27"; Site 6 06°40'18"S and 35°10'34"W).
+@fig-mapa: Mapa da área de influência da REBIO Guaribas localizada no município de Mamanguape. Fonte: @inpe2022 e @mapbiomas2026 (P01 6°43'8.04"S e 35°10'55.84"O; P02 6°42'40.18"S e 35°10'39.82"O; P03 6°42'17.48"S e 35°10'29.74"O; P04 6°41'47.75"S e 35°10'37.24"O; P05 6°40'58.94"S e 35°10'28.83"O; P06 6°40'20.43"S e 35°10'35.82"O; P07 6°43'48.21"S e 35° 9'39.05"O; P08 6°43'31.85"S e 35° 9'31.35"O; P09 6°43'6.64"S e 35° 9'15.16"O; P10 6°43'7.26"S e 35° 9'20.85"O; P11 6°42'36.04"S e 35° 8'46.14"O; P12 6°41'20.03"S e 35° 8'33.96"O; P13 6°40'41.86"S e 35° 8'36.00"O; P14 6°40'15.21"S e 35° 8'40.28"O; P15 6°39'52.12"S e 35° 9'0.20"O).
 
-@fig-modelo_escalas_espaciais: Representação das escalas espaciais de diversidade aplicadas ao desenho amostral do presente estudo. Fonte: Adaptado de @frissell1986.
+@fig-modelo_escalas_espaciais: Representação das escalas espaciais de diversidade aplicadas ao desenho amostral do presente estudo. Fonte: Adaptado de @frissell1986. Imagem gerada por IA através do site BioRender.
 
-@fig-hab_PCA_ref-site: Biplot da Análise de Componentes Principais (PCA) das unidades amostrais (UAs) e das variáveis ambientais nos riachos Barro Branco e Caiana durante o período de estudo, categorizados por tipo de site. Os pontos representam as UAs, enquanto os vetores indicam as variáveis ambientais associadas à estrutura do habitat. As elipses representam regiões de confiança de 95% para a distribuição dos grupos de pontos, calculadas com base na distribuição *t*.
+@fig-hab_PCA_riachos: Biplot da Análise de Componentes Principais (PCA) das unidades amostrais (UAs) e das variáveis ambientais nos riachos Barro Branco e Caiana durante o período de estudo, categorizados por rio. Os pontos representam as UAs, enquanto os vetores indicam as variáveis ambientais associadas à estrutura do habitat. As elipses representam regiões de confiança de 95% para a distribuição dos grupos de pontos, calculadas com base na distribuição *t*.
 
-@fig-hab_PCA_rio: Biplot da Análise de Componentes Principais (PCA) das unidades amostrais (UAs) e das variáveis ambientais nos riachos Barro Branco e Caiana durante o período de estudo, categorizados por rio. Os pontos representam as UAs, enquanto os vetores indicam as variáveis ambientais associadas à estrutura do habitat. As elipses representam regiões de confiança de 95% para a distribuição dos grupos de pontos, calculadas com base na distribuição *t*.
-
-@fig-hab_PCA_periodo: Biplot da Análise de Componentes Principais (PCA) das unidades amostrais (UAs) e das variáveis ambientais nos riachos Barro Branco e Caiana durante o período de estudo, categorizados por período. Os pontos representam as UAs, enquanto os vetores indicam as variáveis ambientais associadas à estrutura do habitat. As elipses representam regiões de confiança de 95% para a distribuição dos grupos de pontos, calculadas com base na distribuição *t*.
+@fig-hab_PCA_periodos: Biplot da Análise de Componentes Principais (PCA) das unidades amostrais (UAs) e das variáveis ambientais nos riachos Barro Branco e Caiana durante o período de estudo, categorizados por período. Os pontos representam as UAs, enquanto os vetores indicam as variáveis ambientais associadas à estrutura do habitat. As elipses representam regiões de confiança de 95% para a distribuição dos grupos de pontos, calculadas com base na distribuição *t*.
 
 @fig-rare1: Curvas de rarefação e extrapolação baseadas em indivíduos para a riqueza de estágios de repouso de táxons zooplanctônicos em cada riacho estudado. As áreas sombreadas indicam intervalos de confiança de 95%.
 
@@ -3873,25 +4071,17 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 <details>
 
-<summary>@fig-hab_PCA_ref-site: Análise de Componentes Principais das variáveis ambientais por site</summary>
+<summary>@fig-hab_PCA_riachos: Análise de Componentes Principais das variáveis ambientais por rio</summary>
 
-![Análise de Componentes Principais (PCA) das variáveis ambientais, por tipo de site.](res/fig-hab_PCA_ref-site.png){#fig-hab_PCA_ref-site}
-
-</details>
-
-<details>
-
-<summary>@fig-hab_PCA_rio: Análise de Componentes Principais das variáveis ambientais por rio</summary>
-
-![Análise de Componentes Principais (PCA) das variáveis ambientais, por rio.](res/fig-hab_PCA_rio.png){#fig-hab_PCA_rio}
+![Análise de Componentes Principais (PCA) das variáveis ambientais, por rio.](res/fig-hab_PCA_riachos.png){#fig-hab_PCA_riachos}
 
 </details>
 
 <details>
 
-<summary>@fig-hab_PCA_periodo: Análise de Componentes Principais das variáveis ambientais por periodo</summary>
+<summary>@fig-hab_PCA_periodos: Análise de Componentes Principais das variáveis ambientais por periodo</summary>
 
-![Análise de Componentes Principais (PCA) das variáveis ambientais, por periodo.](res/fig-hab_PCA_periodo.png){#fig-hab_PCA_periodo}
+![Análise de Componentes Principais (PCA) das variáveis ambientais, por periodo.](res/fig-hab_PCA_periodo.png){#fig-hab_PCA_periodos}
 
 </details>
 
