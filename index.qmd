@@ -4073,7 +4073,7 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 <summary>@fig-hab_PCA_riachos: Análise de Componentes Principais das variáveis ambientais por rio</summary>
 
-![Análise de Componentes Principais (PCA) das variáveis ambientais, por rio.](res/fig-hab_PCA_riachos.png){#fig-hab_PCA_riachos}
+![Análise de Componentes Principais (PCA) das variáveis ambientais, por riacho.](res/fig-hab_PCA_riachos.png){#fig-hab_PCA_riachos}
 
 </details>
 
