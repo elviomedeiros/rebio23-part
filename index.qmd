@@ -2615,11 +2615,9 @@ permutest(bd_rio, permutations = 999)
 
 ## Partição da diversidade
 
-Os valores observados representam a proporção percentual da diversidade zooplanctônica registrada no presente estudo, enquanto os valores esperados correspondem à proporção estimada a partir de amostras aleatórias contendo maior riqueza de espécies do que a amostra observada. Utilizou-se o método de partição aditiva, com base nas médias do componente alfa (α), para realização das comparações entre habitats, UAs e riachos (Tabela 2 e Figura 5 e 6). Assim, a variação total da diversidade zooplanctônica (diversidade gama) foi decomposta em diversidade alfa (α) e beta (β). A diversidade total (γ) foi assumida como constante e igual a 1,00 em todas as comparações, logo, diversidades com significância P menor que 0,999 indicam que a diversidade observada é relativamente comum ou não é rara se comparada ao que seria esperado. Vale ressaltar que em todas as comparações, o valor da diversidade gama (γ) permaneceu imutável, assumindo o valor de 1,00.
-
 A tabela (ver @tbl-part_gttable) e figura (@fig-particao) abordam duas escalas espaciais: uma maior, englobando ambos os riachos Caiana e Barro Branco, e uma menor, que se refere a apenas um dos riachos, seja Barro Branco ou Caiana separadamente. Na Partição Total (PT) (@tbl-part_gttable), observou-se que a diversidade local (α~1~) no período seco apresentou valor observado (12,45%) significativamente abaixo do esperado (19,43%; *p* \<0,001). No período chuvoso, este padrão se manteve (23,72% observado e 51,71% esperado; *p* \<0,001). A diferenciação entre habitats (β~1~) também foi significativamente menor que o esperado (Seco: 9,73% observado e 15,03% esperado; Chuvoso: 11,78% observado e 17,68% esperado; *p*\<0,001). Já a diversidade entre riachos (β~3~) apresentou valores superiores ao esperado em ambas as estações (Seco: *SES* = 5,57; Chuvoso: *SES* = 9,48; *p* \< 0,001). Por outro lado, a diversidade observada entre as UAs (β~2~) foi maior que o esperado em ambos os períodos (Seco: *SES* = 0,64; Chuvoso: *SES* = 13,41), embora o período seco não tenha apresentado diferenças significativas (*p* = 0,519).
 
-A diversidade alfa (α~1~) observada no riacho Barro Branco (@tbl-part_gttable, @fig-particao) foi significativamente menor que a esperada, tanto no período seco (*SES* = -11,17; *p* \< 0,001) quanto no chuvoso (*SES* = -20,41; *p* \< 0,001). O mesmo acontece para a diversidade entre os habitats (β~1~) (Seco: *SES* = -4,53; Chuvoso: *SES* = -3,13; *p* \< 0,001). Entretanto, a diferenciação entre os pontos (β~2~) foi significativamente maior que o esperado com um nível de significância *p* \< 0,001 (Seco: *SES* = 8,94; Chuvoso: *SES* = 13,37). No Caiana (@tbl-part_gttable, @fig-particao), a diversidade estimada para α~1~ também foi menor que a esperada, com nível de significância *p* \< 0,001 para seco (*SES* = -15,49) e chuvoso (*SES* = -34,59). Assim como os resultados anteriores, β~1~ observada no período seco foi de 12,08% (*p* = 0,003) e 14,60% no período chuvoso (*p* = 0,007). Já em relação a diversidade observada entre as UAs (β~2~), os valores observados foram superiores aos esperados, com 73,19% no período seco (*p* \< 0,001) e 54,58% no período chuvoso (*p* \< 0,001).
+A diversidade alfa (α~1~) observada no riacho Barro Branco (@tbl-part_gttable e @fig-particao) foi significativamente menor que a esperada, tanto no período seco (*SES* = -11,17; *p* \< 0,001) quanto no chuvoso (*SES* = -20,41; *p* \< 0,001). O mesmo acontece para a diversidade entre os habitats (β~1~) (Seco: *SES* = -4,53; Chuvoso: *SES* = -3,13; *p* \< 0,001). Entretanto, a diferenciação entre os pontos (β~2~) foi significativamente maior que o esperado com um nível de significância *p* \< 0,001 (Seco: *SES* = 8,94; Chuvoso: *SES* = 13,37). No Caiana (@tbl-part_gttable e @fig-particao), a diversidade estimada para α~1~ também foi menor que a esperada, com nível de significância *p* \< 0,001 para seco (*SES* = -15,49) e chuvoso (*SES* = -34,59). Assim como os resultados anteriores, β~1~ observada no período seco foi de 12,08% (*p* = 0,003) e 14,60% no período chuvoso (*p* = 0,007). Já em relação a diversidade observada entre as UAs (β~2~), os valores observados foram superiores aos esperados, com 73,19% no período seco (*p* \< 0,001) e 54,58% no período chuvoso (*p* \< 0,001).
 
 ```{r, PARTDIV}
 #| eval: false
@@ -3241,7 +3239,7 @@ ggsave(
 
 ```
 
-Os diagramas de Venn (fig e fig) revelaram a distribuição da riqueza de táxons nos riachos Barro Branco e Caiana. No período seco (Figura 3), o riacho Caiana apresentou uma diversidade alfa (α) de 46 táxons, enquanto o Barro Branco registrou 39 táxons. Considerando ambos os riachos, a diversidade gama (γ) foi de 58 táxons. Desses, 27 foram compartilhados entre os riachos, com o Caiana detendo 19 táxons exclusivos e o Barro Branco, 12 táxons exclusivos (Figura 4) (ver Tabela). No período chuvoso (Figura 4), a diversidade gama observada foi de 40 táxons. O número de táxons compatilhados permaneceu idêntico ao período anterior (27 táxons). Entretanto, houve redução no número daqueles que são exclusivos para os riachos Barro Branco, que compreendeu 6 táxons, e para o Caiana, com apenas 7 táxons exclusivos.
+Os diagramas de Venn (@fig-venn_s e @fig-venn_c) revelaram a distribuição da riqueza de táxons nos riachos Barro Branco e Caiana. No período seco (@fig-venn_s), o riacho Caiana apresentou uma diversidade alfa (α) de 46 táxons, enquanto o Barro Branco registrou 39 táxons. Considerando ambos os riachos, a diversidade gama (γ) foi de 58 táxons. Desses, 27 foram compartilhados entre os riachos, com o Caiana detendo 19 táxons exclusivos e o Barro Branco, 12 táxons exclusivos. No período chuvoso (@fig-venn_c), a diversidade gama observada foi de 40 táxons. O número de táxons compatilhados permaneceu idêntico ao período anterior (27 táxons). Entretanto, houve redução no número daqueles que são exclusivos para os riachos Barro Branco, que compreendeu 6 táxons, e para o Caiana, com apenas 7 táxons exclusivos.
 
 A frequência de ocorrência (F.O.) dos táxons registrados nos riachos Barro Branco e Caiana evidenciou diferenças na distribuição da comunidade zooplanctônica entre os períodos seco e chuvoso, conforme apresentado na **Tabela**. Entre os Rotifera, Bdelloidea apresentou os maiores valores de frequência de ocorrência em ambos os riachos, tanto no período seco (55,22% no Barro Branco e 30,93% no Caiana) quanto no período chuvoso (100,00% e 90,19%, respectivamente). Entre os demais táxons, destacaram-se as espécies *Lecane bulla* (Gosse, 1851) no Barro Branco (3,33%) e *Polyarthra bicerca* Wulfert, 1956 (1,33%) no Caiana durante o período seco. No período chuvoso, foram registradas *Lecane curvicornis* (Murray, 1913), com 22,74% no Caiana, e *Platyias quadricornis*, com 9,78% no Barro Branco.
 
@@ -3351,6 +3349,7 @@ venn.diagram(
   x = list(SB, SC),
   category.names = c("S-B", "S-C"),
   filename = "res/fig-diagr-venn_s.png",
+  imagetype = "png",
   height = 2000,
   width = 2000,
   resolution = 300,
@@ -3410,8 +3409,8 @@ gt(round(m_venn_c, 2), rownames_to_stub = TRUE)
 library(openxlsx)
 #write.xlsx(m_venn_c, file = "res/m_venn_c.xlsx", rowNames = FALSE)
 wb <- loadWorkbook("res/m_venn_c.xlsx")
-writeData(wb, sheet = "Sheet 1", x = m_venn_s)
-saveWorkbook(wb, "res/m_venn_c.xlsx", overwrite = TRUE)
+#writeData(wb, sheet = "Sheet 1", x = m_venn_s)
+#saveWorkbook(wb, "res/m_venn_c.xlsx", overwrite = TRUE)
 # Tabela final ajustada no Excel
 library(readxl)
 m_venn <- read_excel(
@@ -3580,6 +3579,10 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 @fig-particao: Diversidade observada e esperada, particionada em um componente alfa e três componentes beta, expressa como porcentagem da riqueza total de espécies. Os números indicam a proporção de amostras aleatorizadas que contêm mais espécies do que a amostra observada para cada partição. α1: riqueza de espécies em subamostras; β1: diversidade beta entre subamostras; β2: diversidade beta entre conjuntos (pools) ou habitats dentro de um conjunto; e β3: diversidade beta entre os riachos.
 
+@fig-venn_s : Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) da REBIO Guaribas no período seco (S).
+
+@fig-venn_c : Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) da REBIO Guaribas no período chuvoso (C).
+
 @tbl-hab_gttable_pt: Variáveis ambientais com valores médios por local de amostragem (mínimo-máximo) para os riachos Barro Branco e Caiana.
 
 @tbl-spp_gttable: Riqueza e frequência de ocorrência (FO%) do zooplâncton coletado durante o ciclo hidrológico de 2024.
@@ -3644,10 +3647,25 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 </details>
 
-## Tabelas {.unnumbered}
+<details>
+
+<summary>@fig-venn_s : Diagrama de Venn do período seco</summary>
+
+![Diagrama de Venn do período seco (S) dos riachos Barro Branco (B) e Caiana (C)](res/fig-diagr-venn_s.png){#fig-venn_s}
+
+</details>
 
 <details>
 
+<summary>@fig-venn_c : Diagrama de Venn do período chuvoso</summary>
+
+![Diagrama de Venn do período chuvoso (C) dos riachos Barro Branco (B) e Caiana (C)](res/fig-diagr-venn_c.png){#fig-venn_c}
+
+</details>
+
+## Tabelas {.unnumbered}
+
+<details>
 <summary>@tbl-hab_gttable_pt: Tabela de dados ambientais</summary>
 
 ```{r tbl-hab_gttable_pt}
