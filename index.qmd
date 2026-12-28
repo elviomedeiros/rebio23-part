@@ -99,8 +99,6 @@ I.  Espera-se maior contribuição da diversidade em escalas espaciais menores, 
 
 II. Diversidade alfa observada menor que a diversidade esperada, enquanto a diversidade beta observada maior que a esperada, indicando heterogeneidade espacial e substituição de espécies.
 
-LER: [@melo2011; @carvalho2011]
-
 # Metodologia
 
 ## Área de estudo e delineamento amostral
@@ -847,14 +845,14 @@ m_wide_s
 
 A Análise de Componentes Principais (PCA) aplicada aos dados espaciais (@fig-hab_PCA_riachos) e temporais explicaram 38,6% da variação total dos dados, sendo 23,2% no primeiro eixo (Dim1) e 15,4% no segundo eixo (Dim2). A distribuição das UAs no espaço da ordenação indicou clara diferenciação entre os riachos. Quando analisada a escala espacial (@fig-hab_PCA_riachos), no Barro Branco, as unidades amostrais apresentaram forte associação a elevação, lama e, principalmente, as estruturas como algas, macrófitas, liteira, detritos, grama e cobertura vegetal. O Caiana, por sua vez, mostrou-se associada a variáveis que podem afetar suas características, como maior associação ao pH, a areia, a maior velocidade da água e a profundidade. Apesar desta diferenciação, verificou-se a sobreposição entre as elipses dos grupos, indicando que os riachos compartilham parte das variáveis ambientais. Por outro lado, ao avaliar a variação temporal (@fig-hab_PCA_periodos), as elipses estão sobrepostas, indicando ausência de uma separação visual nítida entre as amostras quando analisadas por períodos. A PERMANOVA indicou diferenças significativas nas características ambientais entre os riachos Caiana e Barro Branco (pseudo-F~1,86~ = 8,4; R² = 0,082; *p* = 0,001). Em relação à variação temporal, embora a PCA não tenha evidenciado uma clara separação visual entre as UAs nos períodos seco e chuvoso, a PERMANOVA detectou diferenças significativas entre os períodos (pseudo-F~1,86~ = 4,2; R² = 0,041; *p* = 0,006). Também foi identificada interação entre os períodos de amostragem e os riachos (pseudo-F~1,86~ = 2,76; R² = 0,027; *p* = 0,036), indicando que o período sobre as variáveis ambientais diferiram. O modelo completo explicou aproximadamente 15,19% da variação total dos dados, enquanto 84,80% corresponderam à variação residual.
 
-```{r ENV-PCA_riachos}
+```{r ENV-PCA_stream}
 #| eval: false
 #| warning: false
 #| message: false
 #| results: hide
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Environment data PCA_riachos"
+#| code-summary: "Code: Environment data PCA - Stream"
 
 #PCA fviz package----
 #browseURL("https://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/112-pca-principal-component-analysis-essentials/")
@@ -1078,14 +1076,14 @@ fviz_pca_biplot(pca_filt,
 
 ```
 
-```{r ENV-PCA_períodos}
+```{r ENV-PCA_periods}
 #| eval: false
 #| warning: false
 #| message: false
 #| results: hide
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Environment data PCA_períodos"
+#| code-summary: "Code: Environment data PCA - Periods"
 
 #PCA fviz package----
 #browseURL("https://www.sthda.com/english/articles/31-principal-component-methods-in-r-practical-guide/112-pca-principal-component-analysis-essentials/")
@@ -1608,7 +1606,7 @@ adonis2(m_trab ~ Periodo*Rio, data = t_grps,
 
 ## Descrição da comunidade zooplanctônica
 
-O presente estudo registrou 56 táxons pertencentes aos grupos Rotifera, Cladocera e Copepoda, distribuídos entre os riachos Barro Branco e Caiana, durante os períodos seco e chuvoso (Tabela 2). No total, foram contabilizadas 39 espécies de Rotifera, 12 de Cladocera e 4 de Copepoda, incluindo estágios juvenis, como náuplios e copepoditos. Foram identificadas 14 famílias de Rotifera, sendo Lecanidae a mais representativa em ambos os períodos amostrais, com 15 espécies registradas. Lepadellidae e Synchaetidae apresentaram 4 espécies, seguidas por Brachionidae e Mytilinidae, com 3 espécies cada. As demais famílias não apresentaram mais do que 3 espécies. Considerando ambos os riachos e períodos, Bdelloidea foi o táxon mais abundante, com um total de 6.194 indivíduos, seguido pelas espécies *Lecane curvicornis* (Murray, 1913) (626 indivíduos), *Platyias quadricornis* (Ehrenberg, 1832) (391 indivíduos), *Brachionus patulus* Müller, 1786 (227 indivíduos) e *Lecane luna* (Müller, 1776) (206 indivíduos). Com exceção de *B. patulus*, todas as espécies citadas anteriormente apresentaram 100% de frequência de ocorrência. O mesmo padrão foi observado para *Lecane bulla* (Gosse, 1851), *Lecane cornuta* (Müller, 1786), *Lecane crepida* Harring, 1914, *Lecane leontina* (Turner, 1892), *Lecane lunaris* (Ehrenberg, 1832) e *Testudinella patina* (Hermann, 1783).
+O presente estudo registrou 56 táxons pertencentes aos grupos Rotifera, Cladocera e Copepoda, distribuídos entre os riachos Barro Branco e Caiana, durante os períodos seco e chuvoso (@tbl-spp_gttable). No total, foram contabilizadas 39 espécies de Rotifera, 12 de Cladocera e 4 de Copepoda, incluindo estágios juvenis, como náuplios e copepoditos. Foram identificadas 14 famílias de Rotifera, sendo Lecanidae a mais representativa em ambos os períodos amostrais, com 15 espécies registradas. Lepadellidae e Synchaetidae apresentaram 4 espécies, seguidas por Brachionidae e Mytilinidae, com 3 espécies cada. As demais famílias não apresentaram mais do que 3 espécies. Considerando ambos os riachos e períodos, Bdelloidea foi o táxon mais abundante, com um total de 6.194 indivíduos, seguido pelas espécies *Lecane curvicornis* (Murray, 1913) (626 indivíduos), *Platyias quadricornis* (Ehrenberg, 1832) (391 indivíduos), *Brachionus patulus* Müller, 1786 (227 indivíduos) e *Lecane luna* (Müller, 1776) (206 indivíduos). Com exceção de *B. patulus*, todas as espécies citadas anteriormente apresentaram 100% de frequência de ocorrência. O mesmo padrão foi observado para *Lecane bulla* (Gosse, 1851), *Lecane cornuta* (Müller, 1786), *Lecane crepida* Harring, 1914, *Lecane leontina* (Turner, 1892), *Lecane lunaris* (Ehrenberg, 1832) e *Testudinella patina* (Hermann, 1783).
 
 Dentre os Cladocera, Chydoridae foi a a família com maior riqueza encontrada, totalizando 5 espécies, seguida por Macrothricidae, com 3 espécies e Sididae, com 2 espécies. *Alonella dadayi* Birge, 1910 foi a espécie mais representativa, com 1.051 indivíduos e 100% de frequência de ocorrência. Já *Chydorus sp*. apresentou 836 indivíduos, embora tenha ocorrido em apenas 75,0% das UAs. As espécies *Macrothrix paulensis* (Sars, 1900) *Ilyocryptus spinifer* Herrick, 1882 também apresentaram frequência de ocorrência de 100%.
 
@@ -1621,7 +1619,7 @@ Em relação aos Copepoda, foram identificadas duas famílias, Cyclopidae (Cyclo
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Tabela de estrutura da comunidade" 
+#| code-summary: "Code: Community structure table" 
 
 #ZOOREBIO_part - ESTR. DA COMUNIDADE----
 #####....----
@@ -2068,7 +2066,7 @@ spp_gttable
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Resumo das variáveis de estrutura da comunidade"
+#| code-summary: "Code: Summary of community structure variables"
 
 # Escolher sumário de uma variavel
 m
@@ -2110,7 +2108,7 @@ A curva de rarefação (@fig-rare1) mostrou que, embora o riacho Caiana tenha ap
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Tabela de dados da estrutura da comunidade" 
+#| code-summary: "Code: Community structure data table" 
 
 #ZOOREBIO_part - CURVA DE ACUMULAÇÃO----
 #####....----
@@ -2245,7 +2243,7 @@ Conforme a UPGMA (@fig-upgma), algumas unidades amostrais formaram agrupamentos 
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Classificação de dados da comunidades por UPGMA"
+#| code-summary: "Code: Community data Classification UPGMA"
 
 #ZOOREBIO_part - UPGMA----
 #####....----
@@ -2389,7 +2387,7 @@ cat("Correlação Cofenética (Chuvoso):", round(cor_chuv, 3), "\n")
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Permanova dos dados da comunidade"
+#| code-summary: "Code: PERMANOVA of community data"
 
 #ORGANIZANDO DADOS----
 
@@ -2615,9 +2613,271 @@ permutest(bd_rio, permutations = 999)
 
 ## Partição da diversidade
 
-A tabela (ver @tbl-part_gttable) e figura (@fig-particao) abordam duas escalas espaciais: uma maior, englobando ambos os riachos Caiana e Barro Branco, e uma menor, que se refere a apenas um dos riachos, seja Barro Branco ou Caiana separadamente. Na Partição Total (PT) (@tbl-part_gttable), observou-se que a diversidade local (α~1~) no período seco apresentou valor observado (12,45%) significativamente abaixo do esperado (19,43%; *p* \<0,001). No período chuvoso, este padrão se manteve (23,72% observado e 51,71% esperado; *p* \<0,001). A diferenciação entre habitats (β~1~) também foi significativamente menor que o esperado (Seco: 9,73% observado e 15,03% esperado; Chuvoso: 11,78% observado e 17,68% esperado; *p*\<0,001). Já a diversidade entre riachos (β~3~) apresentou valores superiores ao esperado em ambas as estações (Seco: *SES* = 5,57; Chuvoso: *SES* = 9,48; *p* \< 0,001). Por outro lado, a diversidade observada entre as UAs (β~2~) foi maior que o esperado em ambos os períodos (Seco: *SES* = 0,64; Chuvoso: *SES* = 13,41), embora o período seco não tenha apresentado diferenças significativas (*p* = 0,519).
+A análise dos diagramas de Venn (@fig-venn_s e @fig-venn_c) revelaram a distribuição da riqueza de táxons entre os riachos Barro Branco e Caiana. No período seco (@fig-venn_s), a diversidade gama (γ) foi de 58 táxons. Desses, 27 foram compartilhados entre os riachos, com o Caiana detendo 19 táxons exclusivos e o Barro Branco, 12 táxons exclusivos. No período chuvoso (@fig-venn_c), a diversidade gama foi de 40 táxons. O número de táxons compartilhados permaneceu idêntico ao período anterior (27 táxons). Entretanto, houve redução no número daqueles que são exclusivos para os riachos Barro Branco, que compreendeu 6 táxons, e para o Caiana, com 7 táxons exclusivos.
 
-A diversidade alfa (α~1~) observada no riacho Barro Branco (@tbl-part_gttable e @fig-particao) foi significativamente menor que a esperada, tanto no período seco (*SES* = -11,17; *p* \< 0,001) quanto no chuvoso (*SES* = -20,41; *p* \< 0,001). O mesmo acontece para a diversidade entre os habitats (β~1~) (Seco: *SES* = -4,53; Chuvoso: *SES* = -3,13; *p* \< 0,001). Entretanto, a diferenciação entre os pontos (β~2~) foi significativamente maior que o esperado com um nível de significância *p* \< 0,001 (Seco: *SES* = 8,94; Chuvoso: *SES* = 13,37). No Caiana (@tbl-part_gttable e @fig-particao), a diversidade estimada para α~1~ também foi menor que a esperada, com nível de significância *p* \< 0,001 para seco (*SES* = -15,49) e chuvoso (*SES* = -34,59). Assim como os resultados anteriores, β~1~ observada no período seco foi de 12,08% (*p* = 0,003) e 14,60% no período chuvoso (*p* = 0,007). Já em relação a diversidade observada entre as UAs (β~2~), os valores observados foram superiores aos esperados, com 73,19% no período seco (*p* \< 0,001) e 54,58% no período chuvoso (*p* \< 0,001).
+A frequência de ocorrência (F.O.) dos táxons registrados nos riachos evidenciou diferenças na distribuição da comunidade zooplanctônica entre os períodos seco e chuvoso, conforme a @tbl-fo_gttable. Entre os Rotifera, Bdelloidea apresentou os maiores valores de F.O. em ambos os riachos, tanto no período seco (55,22% no Barro Branco e 30,93% no Caiana) quanto no período chuvoso (100,00% e 90,19%, respectivamente). Entre os demais táxons, no período seco, destacaram-se *Lecane bulla* (Gosse, 1851) no Barro Branco (3,33%) e *Polyarthra vulgaris* Carlin, 1943 (5,37%) no Caiana. No período chuvoso, foram registradas *Platyias quadricornis* (Ehrenberg, 1832), com 9,78% no Barro Branco e *Lecane curvicornis* (Murray, 1913), com 22,74% no Caiana.
+
+Os Cladocera foram poucos frequentes no período seco. No Barro Branco, *Alonella dadayi* Birge, 1910 apresentou 0,72% de F.O. enquanto no Caiana destacou-se *Diaphanosoma birgei* Korínek, 1981, com 1,22%. No período chuvoso, as frequências foram, em geral, mais elevadas. As espécies que predominaram no Barro Branco foram *A. dadayi* (47,56%), *Chydorus* sp. (27,94%) e *Disparalona lucianae* Sousa, Elmoor-Loureiro, Mugnai, Panarelli & Paggi, 2018 (9,39%). O Caiana, por sua vez, as mais frequentes foram *D. birgei* (12,81%), *Chydorus* sp. (12,26%) e *Macrothrix laticornis* (Jurine, 1820) (8,59%), seguidos por *Ilyocryptus spinifer* Herrick, 1882 (7,48%).
+
+Em relação aos Copepoda, no período seco, *Paracyclops* sp. apresentou maior F.O. no Barro Branco (0,94%), enquanto no Caiana, destacou-se *Notodiaptomus* sp. (3,11%). No período chuvoso, *Paracyclops* sp. foi o gênero mais frequente entre os dois riachos, com 6,44% no Barro Branco e 1,78% no Caiana. Estágios naupliares e copepoditos apresentaram alta frequência de ocorrência. A maior incidência de nauplius ocorreu no Caiana durante o período seco (40,89%), enquanto os copepoditos foram registrados em 100% das unidades amostrais do Barro Branco no período chuvoso.
+
+```{r, COMM-F.O-Venn}
+#| eval: false
+#| warning: false
+#| message: false
+#| results: false
+#| code-fold: true
+#| code-overflow: wrap
+#| code-summary: "Code: Community occurrence frequency and Venn diagram"
+
+#REBIO23 - DIAGRAMA DE VENN, PERÍODO SECO ----
+#####....----
+
+#Inserindo coluna para agrupamentos
+ncol(m_cont_s); nrow(m_cont_s) #no. de N colunas x M linhas
+m_cont_s_g <- cbind(Grupos = rownames(m_cont_s), m_cont_s)
+# Mantém a tabela completa
+m_cont_s_g <- as.data.frame(m_cont_s_g)
+
+# Vetor de agrupamento
+agrup1 <- substr(m_cont_s_g$Grupos, 1, 3)
+agrup1
+
+# Filtra apenas os grupos que começam com "S"
+m_cont_s_g <- m_cont_s_g[startsWith(agrup1, "S"), ]
+m_cont_s_g$Grupos <- agrup1[startsWith(agrup1, "S")]  # ajusta a coluna Grupos
+m_cont_s_g
+
+# Agora pode calcular médias
+library(dplyr)
+m_avg_s <- m_cont_s_g %>%
+  group_by(Grupos) %>%
+  summarise(across(.cols = everything(), ~ mean(as.numeric(.x), na.rm = TRUE)))
+
+m_avg_s <- as.data.frame(m_avg_s)
+rownames(m_avg_s) <- m_avg_s$Grupos
+m_avg_s$Grupos <- NULL
+m_avg_s
+#Salvando a matriz
+write.table(m_avg_s,
+            "m_avgcsv_s.csv",
+            append = F,
+            quote = TRUE,
+            sep = ";", dec = ",",
+            row.names = T)
+m_avg1_csv <- read.csv("m_avgcsv_s.csv",
+                       sep = ";", dec = ",",
+                       header = T,
+                       row.names = 1,
+                       na.strings = NA)
+library("gt")
+m_venn_s <- as.data.frame(t(m_avg_s))
+m_venn_s
+gt(round(m_venn_s, 2), rownames_to_stub = TRUE)
+# Exportando dados para Excel
+library(openxlsx)
+#write.xlsx(m_venn_s, file = "res/m_venn_s.xlsx", rowNames = FALSE)
+wb <- loadWorkbook("res/m_venn_s.xlsx")
+writeData(wb, sheet = "Sheet 1", x = m_venn_s)
+saveWorkbook(wb, "res/m_venn_s.xlsx", overwrite = TRUE)
+#saveRDS(m_venn_s, "res/m_venn_s.rds")
+#m_venn_s <- readRDS("res/m_venn_s.rds")
+
+m_venn_s[m_venn_s !=0] <- 1 #matriz binária
+m_venn_s
+
+library("eulerr")
+#set.seed() #this seed changes the orientation of the sets        
+plot(euler(m_venn_s), counts = TRUE, fontface = 1)
+# Load required libraries
+library(VennDiagram)
+library(ggvenn)
+SB <- rownames(m_venn_s)[which(m_venn_s$`S-B` == 1)]
+SC <- rownames(m_venn_s)[which(m_venn_s$`S-C` == 1)]
+
+overlap_SB_SC <- intersect(SB, SC)
+
+#######Visualizar número de espécies em cada grupo e sobreposição
+cat("Número de espécies S-B:", length(SB), "\n")
+cat("Número de espécies S-C:", length(SC), "\n")
+cat("Número de espécies em ambos (S-B ∩ S-C):", length(overlap_SB_SC), "\n")
+
+#########Plotar
+grid.newpage()
+draw.pairwise.venn(
+  area1 = length(SB),
+  area2 = length(SC),
+  cross.area = length(overlap_SB_SC),
+  category = c("S-B", "S-C"),
+  lty = rep("blank", 2),
+  fill = c("grey40", "grey70"),
+  alpha = rep(0.5, 2),
+  cat.pos = c(0, 0),
+  cat.dist = rep(0.025, 2)
+)
+
+##############Salvar em PNG
+#venn.diagram(
+#  x = list(SB, SC),
+#  category.names = c("S-B", "S-C"),
+#  filename = "res/fig-diagr-venn_s.png",
+#  imagetype = "png",
+#  height = 2000,
+#  width = 2000,
+#  resolution = 300,
+#  lty = "blank",
+#  fill = c("grey40", "grey70"),
+#  alpha = 0.5
+#)
+
+dev.off()
+
+##########################################
+#REBIO23 - DIAGRAMA DE VENN, PERÍODO CHUVOSO ----
+#####....----
+
+#Inserindo coluna para agrupamentos
+ncol(m_cont_c); nrow(m_cont_c) #no. de N colunas x M linhas
+m_cont_c_g <- cbind(Grupos = rownames(m_cont_c), m_cont_c)
+# Mantém a tabela completa
+m_cont_c_g <- as.data.frame(m_cont_c_g)
+
+# Vetor de agrupamento
+agrup1 <- substr(m_cont_c_g$Grupos, 1, 3)
+agrup1
+
+# Filtra apenas os grupos que começam com "C"
+m_cont_c_g <- m_cont_c_g[startsWith(agrup1, "C"), ]
+m_cont_c_g$Grupos <- agrup1[startsWith(agrup1, "C")]  # ajusta a coluna Grupos
+m_cont_c_g
+
+# Agora pode calcular médias
+library(dplyr)
+m_avg_c <- m_cont_c_g %>%
+  group_by(Grupos) %>%
+  summarise(across(.cols = everything(), ~ mean(as.numeric(.x), na.rm = TRUE)))
+
+m_avg_c <- as.data.frame(m_avg_c)
+rownames(m_avg_c) <- m_avg_c$Grupos
+m_avg_c$Grupos <- NULL
+m_avg_c
+#Salvando a matriz
+write.table(m_avg_c,
+            "m_avgcsv_c.csv",
+            append = F,
+            quote = TRUE,
+            sep = ";", dec = ",",
+            row.names = T)
+m_avg1_csv <- read.csv("m_avgcsv_c.csv",
+                       sep = ";", dec = ",",
+                       header = T,
+                       row.names = 1,
+                       na.strings = NA)
+library("gt")
+m_venn_c <- as.data.frame(t(m_avg_c))
+m_venn_c
+gt(round(m_venn_c, 2), rownames_to_stub = TRUE)
+# Exportando dados para Excel
+library(openxlsx)
+#write.xlsx(m_venn_c, file = "res/m_venn_c.xlsx", rowNames = FALSE)
+wb <- loadWorkbook("res/m_venn_c.xlsx")
+writeData(wb, sheet = "Sheet 1", x = m_venn_c)
+saveWorkbook(wb, "res/m_venn_c.xlsx", overwrite = TRUE)
+#saveRDS(m_venn_s, "res/m_venn_c.rds")
+#m_venn_c <- readRDS("res/m_venn_c.rds")
+
+m_venn_c[m_venn_c !=0] <- 1 #matriz binária
+m_venn_c
+
+library("eulerr")
+#set.seed() #this seed changes the orientation of the sets        
+plot(euler(m_venn_c), counts = TRUE, fontface = 1)
+# Load required libraries
+library(VennDiagram)
+library(ggvenn)
+CB <- rownames(m_venn_c)[which(m_venn_c$`C-B` == 1)]
+CC <- rownames(m_venn_c)[which(m_venn_c$`C-C` == 1)]
+
+overlap_CB_CC <- intersect(CB, CC)
+
+#######Visualizar número de espécies em cada grupo e sobreposição
+cat("Número de espécies C-B:", length(CB), "\n")
+cat("Número de espécies C-C:", length(CC), "\n")
+cat("Número de espécies em ambos (C-B ∩ C-C):", length(overlap_CB_CC), "\n")
+
+#########Plotar
+grid.newpage()
+draw.pairwise.venn(
+  area1 = length(CB),
+  area2 = length(CC),
+  cross.area = length(overlap_CB_CC),
+  category = c("C-B", "C-C"),
+  lty = rep("blank", 2),
+  fill = c("grey40", "grey70"),
+  alpha = rep(0.5, 2),
+  cat.pos = c(0, 0),
+  cat.dist = rep(0.025, 2)
+)
+
+##############Salvar em PNG
+#venn.diagram(
+#  x = list(CB, CC),
+#  category.names = c("C-B", "C-C"),
+#  filename = "res/fig-diagr-venn_c.png",
+#  imagetype = "png",
+#  height = 2000,
+#  width = 2000,
+#  resolution = 300,
+#  lty = "blank",
+#  fill = c("grey40", "grey70"),
+#  alpha = 0.5
+#)
+
+dev.off()
+
+##########################################
+#SALVANDO AS F.O DE AMBOS OS PERÍODOS E RIACHOS ----
+library(gt)
+
+# Médias por grupo, com as espécies nas linhas
+med_s <- as.data.frame(t(m_avg_s))
+med_c <- as.data.frame(t(m_avg_c))
+
+m_venn_sc <- merge(med_s, med_c, by = "row.names", all = TRUE)
+names(m_venn_sc)[1] <- "Espécies"
+m_venn_sc[is.na(m_venn_sc)] <- 0
+m_venn_sc
+
+# Exportando dados para Excel
+library(openxlsx)
+#write.xlsx(m_venn_sc, file = "res/tabela de fo.xlsx", rowNames = FALSE)
+#wb <- loadWorkbook("res/tabela de fo.xlsx")
+#writeData(wb, sheet = "Sheet 1", x = m_venn_sc)
+#saveWorkbook(wb, "res/tabela de fo.xlsx", overwrite = TRUE)
+
+# Tabela final ajustada no Excel
+library(readxl)
+fo_gttable <- read_excel(
+  path  = "res/tabela de fo.xlsx",
+  sheet = "tabela_final",
+  col_names = T,
+  range = "A1:E91") #ajustar para o tamanho da tabela final
+fo_gttable
+library(gt)
+fo_gttable <- gt(fo_gttable)
+fo_gttable <- sub_missing(fo_gttable,
+                           columns = everything(), missing_text = "")
+#fo_gttable <- fmt_number(fo_gttable,
+#                          columns = "F.O.(%)", decimals = 1)
+fo_gttable
+#gtsave(fo_gttable, "res/gt-FO_gttable_xlsx.html")
+#saveRDS(fo_gttable, "res/gt-FO_gttable_xlsx.rds")
+
+```
+
+Na Partição Total (PT) (@tbl-part_gttable), observou-se que a diversidade local (α~1~) no período seco apresentou valor observado (12,45%) significativamente abaixo do esperado (19,43%; *p* \<0,001). No período chuvoso, este padrão se manteve (23,72% observado e 51,71% esperado; *p* \<0,001). A diferenciação entre habitats (β~1~) também foi significativamente menor que o esperado (Seco: 9,73% observado e 15,03% esperado; Chuvoso: 11,78% observado e 17,68% esperado; *p*\<0,001). Já a diversidade entre riachos (β~3~) apresentou valores superiores ao esperado em ambas as estações (Seco: *SES* = 5,57; Chuvoso: *SES* = 9,48; *p* \< 0,001). Por outro lado, a diversidade observada entre as UAs (β~2~) foi maior que o esperado em ambos os períodos (Seco: *SES* = 0,64; Chuvoso: *SES* = 13,41), embora o período seco não tenha apresentado diferenças significativas (*p* = 0,519).
+
+A diversidade alfa (α~1~) observada no riacho Barro Branco (@tbl-part_gttable; @fig-particao) foi significativamente menor que a esperada, tanto no período seco (*SES* = -11,17; *p* \< 0,001) quanto no chuvoso (*SES* = -20,41; *p* \< 0,001). O mesmo acontece para a diversidade entre os habitats (β~1~) (Seco: *SES* = -4,53; Chuvoso: *SES* = -3,13; *p* \< 0,001). Entretanto, a diferenciação entre os pontos (β~2~) foi significativamente maior que o esperado com um nível de significância *p* \< 0,001 (Seco: *SES* = 8,94; Chuvoso: *SES* = 13,37). No Caiana (@tbl-part_gttable; @fig-particao), a diversidade estimada para α~1~ também foi menor que a esperada, com nível de significância *p* \< 0,001 para seco (*SES* = -15,49) e chuvoso (*SES* = -34,59). Assim como os resultados anteriores, β~1~ observada no período seco foi de 12,08% (*p* = 0,003) e 14,60% no período chuvoso (*p* = 0,007). Já em relação a diversidade observada entre as UAs (β~2~), os valores observados foram superiores aos esperados, com 73,19% no período seco (*p* \< 0,001) e 54,58% no período chuvoso (*p* \< 0,001).
 
 ```{r, PARTDIV}
 #| eval: false
@@ -2626,7 +2886,7 @@ A diversidade alfa (α~1~) observada no riacho Barro Branco (@tbl-part_gttable e
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Partição da diversidade"
+#| code-summary: "Code: Partitioning of diversity"
 
 #ZOOREBIO_part - ADDPART----
 #####....----
@@ -2836,7 +3096,7 @@ sink()
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Tabela de dados de partição aditiva" 
+#| code-summary: "Code: Additive partition data table" 
 
 #TABELA DE PARTIÇÃO----
 
@@ -2982,7 +3242,7 @@ saveRDS(part_gttable, "res/gt-part_gttable_xlsx.rds")
 #| results: false
 #| code-fold: true
 #| code-overflow: wrap
-#| code-summary: "Code: Partição da diversidade"
+#| code-summary: "Code: Additive partition plots"
 
 #ZOOREBIO_part - ADDPART----
 #####....----
@@ -3239,244 +3499,6 @@ ggsave(
 
 ```
 
-Os diagramas de Venn (@fig-venn_s e @fig-venn_c) revelaram a distribuição da riqueza de táxons nos riachos Barro Branco e Caiana. No período seco (@fig-venn_s), o riacho Caiana apresentou uma diversidade alfa (α) de 46 táxons, enquanto o Barro Branco registrou 39 táxons. Considerando ambos os riachos, a diversidade gama (γ) foi de 58 táxons. Desses, 27 foram compartilhados entre os riachos, com o Caiana detendo 19 táxons exclusivos e o Barro Branco, 12 táxons exclusivos. No período chuvoso (@fig-venn_c), a diversidade gama observada foi de 40 táxons. O número de táxons compatilhados permaneceu idêntico ao período anterior (27 táxons). Entretanto, houve redução no número daqueles que são exclusivos para os riachos Barro Branco, que compreendeu 6 táxons, e para o Caiana, com apenas 7 táxons exclusivos.
-
-A frequência de ocorrência (F.O.) dos táxons registrados nos riachos Barro Branco e Caiana evidenciou diferenças na distribuição da comunidade zooplanctônica entre os períodos seco e chuvoso, conforme apresentado na **Tabela**. Entre os Rotifera, Bdelloidea apresentou os maiores valores de frequência de ocorrência em ambos os riachos, tanto no período seco (55,22% no Barro Branco e 30,93% no Caiana) quanto no período chuvoso (100,00% e 90,19%, respectivamente). Entre os demais táxons, destacaram-se as espécies *Lecane bulla* (Gosse, 1851) no Barro Branco (3,33%) e *Polyarthra bicerca* Wulfert, 1956 (1,33%) no Caiana durante o período seco. No período chuvoso, foram registradas *Lecane curvicornis* (Murray, 1913), com 22,74% no Caiana, e *Platyias quadricornis*, com 9,78% no Barro Branco.
-
-Foram registradas baixa frequência de ocorrência entre os taxóns de Cladocera no período seco. *Alonella dadayi* Birge, 1910 obteve maior representativida de F.O no período seco (0,78% no Barro Branco e 0,48% no Caiana), enquanto no período chuvoso, ocorreu em 47,56% das UAs do Barro Branco. Ainda no período chuvoso, *Chydorus* sp. apresentou frequência de ocorrência de 27,94% no Barro Branco e 12,26% no Caiana, seguido por *Disparalona lucianae* Sousa, Elmoor-Loureiro, Mugnai, Panarelli & Paggi 2018 com alta incidência no Barro Branco (9,39%) e pelas espécies *Macrothrix laticornis* (Jurine, 1820) (8,59%) e *Diaphanosoma birgei* Korínek, 1981 no Caiana (8,59% e 12,81%, respectivamente).
-
-Em relação aos Copepoda, *Paracyclops* sp. apresentou as maior frequência em ambos os períodos, especialmente durante o período chuvoso no Barro Branco (6,44%). Estágios naupliares e copepoditos também apresentaram alta frequência de ocorrência. A maior incidência de nauplius ocorreu no Caiana durante o período seco (40,89%), enquanto Copepodito é registrado em 100% das unidades amostrais do Barro Branco no período chuvoso.
-
-No período seco, foram registradas 27 espécies compartilhadas entre os riachos. O Caiana apresentou alfa (α) diversidade de 46 espécies, destas, 19 eram espécies exclusivas, enquanto o Barro Branco apresentou α-diversidade de 39 espécies, com 12 espécies exclusivas. Considerando ambos os riachos, o patrimônio regional (γ) foi de 58 espécies. No período chuvoso, o número de espécies compartilhadas permaneceu inalterado, com 27 espécies. Entretanto, observou-se uma redução na α-diversidade e no número de espécies exclusivas, bem como na diversidade gama. No Caiana, a α-diversidade foi de 34 espécies, com 7 espécies ocorrendo apenas neste riacho. No Barro Branco, registrou-se α-diversidade de 33 espécies, com 6 espécies exclusivas. A γ-diversidade total foi de 40 espécies.
-
-```{r, COMM-F.O-Venn}
-#| eval: false
-#| warning: false
-#| message: false
-#| results: false
-#| code-fold: true
-#| code-overflow: wrap
-#| code-summary: "Code: Frequência de ocorrência da comunidade e diagrama de Venn"
-
-#REBIO23 - DIAGRAMA DE VENN, PERÍODO SECO ----
-#####....----
-
-#Inserindo coluna para agrupamentos
-ncol(m_cont_s); nrow(m_cont_s) #no. de N colunas x M linhas
-m_cont_s_g <- cbind(Grupos = rownames(m_cont_s), m_cont_s)
-# Mantém a tabela completa
-m_cont_s_g <- as.data.frame(m_cont_s_g)
-
-# Vetor de agrupamento
-agrup1 <- substr(m_cont_s_g$Grupos, 1, 3)
-agrup1
-
-# Filtra apenas os grupos que começam com "S"
-m_cont_s_g <- m_cont_s_g[startsWith(agrup1, "S"), ]
-m_cont_s_g$Grupos <- agrup1[startsWith(agrup1, "S")]  # ajusta a coluna Grupos
-m_cont_s_g
-
-# Agora pode calcular médias
-library(dplyr)
-m_avg_s <- m_cont_s_g %>%
-  group_by(Grupos) %>%
-  summarise(across(.cols = everything(), ~ mean(as.numeric(.x), na.rm = TRUE)))
-
-m_avg_s <- as.data.frame(m_avg_s)
-rownames(m_avg_s) <- m_avg_s$Grupos
-m_avg_s$Grupos <- NULL
-m_avg_s
-#Salvando a matriz
-write.table(m_avg_s,
-            "m_avgcsv_s.csv",
-            append = F,
-            quote = TRUE,
-            sep = ";", dec = ",",
-            row.names = T)
-m_avg1_csv <- read.csv("m_avgcsv_s.csv",
-                       sep = ";", dec = ",",
-                       header = T,
-                       row.names = 1,
-                       na.strings = NA)
-library("gt")
-m_venn_s <- as.data.frame(t(m_avg_s))
-m_venn_s
-gt(round(m_venn_s, 2), rownames_to_stub = TRUE)
-# Exportando dados para Excel
-library(openxlsx)
-#write.xlsx(m_venn_s, file = "res/m_venn_s.xlsx", rowNames = FALSE)
-wb <- loadWorkbook("res/m_venn_s.xlsx")
-writeData(wb, sheet = "Sheet 1", x = m_venn_s)
-saveWorkbook(wb, "res/m_venn_s.xlsx", overwrite = TRUE)
-#saveRDS(m_venn_s, "res/m_venn_s.rds")
-#m_venn_s <- readRDS("res/m_venn_s.rds")
-
-m_venn_s[m_venn_s !=0] <- 1 #matriz binária
-m_venn_s
-
-library("eulerr")
-#set.seed() #this seed changes the orientation of the sets        
-plot(euler(m_venn_s), counts = TRUE, fontface = 1)
-# Load required libraries
-library(VennDiagram)
-library(ggvenn)
-SB <- rownames(m_venn_s)[which(m_venn_s$`S-B` == 1)]
-SC <- rownames(m_venn_s)[which(m_venn_s$`S-C` == 1)]
-
-overlap_SB_SC <- intersect(SB, SC)
-
-#######Visualizar número de espécies em cada grupo e sobreposição
-cat("Número de espécies S-B:", length(SB), "\n")
-cat("Número de espécies S-C:", length(SC), "\n")
-cat("Número de espécies em ambos (S-B ∩ S-C):", length(overlap_SB_SC), "\n")
-
-#########Plotar
-grid.newpage()
-draw.pairwise.venn(
-  area1 = length(SB),
-  area2 = length(SC),
-  cross.area = length(overlap_SB_SC),
-  category = c("S-B", "S-C"),
-  lty = rep("blank", 2),
-  fill = c("grey40", "grey70"),
-  alpha = rep(0.5, 2),
-  cat.pos = c(0, 0),
-  cat.dist = rep(0.025, 2)
-)
-
-##############Salvar em PNG
-venn.diagram(
-  x = list(SB, SC),
-  category.names = c("S-B", "S-C"),
-  filename = "res/fig-diagr-venn_s.png",
-  imagetype = "png",
-  height = 2000,
-  width = 2000,
-  resolution = 300,
-  lty = "blank",
-  fill = c("grey40", "grey70"),
-  alpha = 0.5
-)
-
-dev.off()
-
-##########################################
-#REBIO23 - DIAGRAMA DE VENN, PERÍODO CHUVOSO ----
-#####....----
-
-#Inserindo coluna para agrupamentos
-ncol(m_cont_c); nrow(m_cont_c) #no. de N colunas x M linhas
-m_cont_c_g <- cbind(Grupos = rownames(m_cont_c), m_cont_c)
-# Mantém a tabela completa
-m_cont_c_g <- as.data.frame(m_cont_c_g)
-
-# Vetor de agrupamento
-agrup1 <- substr(m_cont_c_g$Grupos, 1, 3)
-agrup1
-
-# Filtra apenas os grupos que começam com "C"
-m_cont_c_g <- m_cont_c_g[startsWith(agrup1, "C"), ]
-m_cont_c_g$Grupos <- agrup1[startsWith(agrup1, "C")]  # ajusta a coluna Grupos
-m_cont_c_g
-
-# Agora pode calcular médias
-library(dplyr)
-m_avg_c <- m_cont_c_g %>%
-  group_by(Grupos) %>%
-  summarise(across(.cols = everything(), ~ mean(as.numeric(.x), na.rm = TRUE)))
-
-m_avg_c <- as.data.frame(m_avg_c)
-rownames(m_avg_c) <- m_avg_c$Grupos
-m_avg_c$Grupos <- NULL
-m_avg_c
-#Salvando a matriz
-write.table(m_avg_c,
-            "m_avgcsv_c.csv",
-            append = F,
-            quote = TRUE,
-            sep = ";", dec = ",",
-            row.names = T)
-m_avg1_csv <- read.csv("m_avgcsv_c.csv",
-                       sep = ";", dec = ",",
-                       header = T,
-                       row.names = 1,
-                       na.strings = NA)
-library("gt")
-m_venn_c <- as.data.frame(t(m_avg_c))
-m_venn_c
-gt(round(m_venn_c, 2), rownames_to_stub = TRUE)
-# Exportando dados para Excel
-library(openxlsx)
-#write.xlsx(m_venn_c, file = "res/m_venn_c.xlsx", rowNames = FALSE)
-wb <- loadWorkbook("res/m_venn_c.xlsx")
-#writeData(wb, sheet = "Sheet 1", x = m_venn_s)
-#saveWorkbook(wb, "res/m_venn_c.xlsx", overwrite = TRUE)
-# Tabela final ajustada no Excel
-library(readxl)
-m_venn <- read_excel(
-  path  = "res/m_venn_c.xlsx",
-  sheet = "tabela_final")
-#range = "A1:P30"#ajustar para o tamanho da tabela final 
-m_venn
-library(gt)
-m_venn <- gt(m_venn)
-m_venn <- sub_missing(m_venn,
-                      columns = everything(), missing_text = "")
-#m_venn <- fmt_number(m_venn, columns = "F.O.(%)", decimals = 1)
-m_venn
-gtsave(m_venn, "res/gt-m_venn_xlsx.html")
-saveRDS(m_venn, "res/gt-m_venn_xlsx.rds")
-
-m_venn_c[m_venn_c !=0] <- 1 #matriz binária
-m_venn_c
-
-library("eulerr")
-#set.seed() #this seed changes the orientation of the sets        
-plot(euler(m_venn_c), counts = TRUE, fontface = 1)
-# Load required libraries
-library(VennDiagram)
-library(ggvenn)
-CB <- rownames(m_venn_c)[which(m_venn_c$`C-B` == 1)]
-CC <- rownames(m_venn_c)[which(m_venn_c$`C-C` == 1)]
-
-overlap_CB_CC <- intersect(CB, CC)
-
-#######Visualizar número de espécies em cada grupo e sobreposição
-cat("Número de espécies C-B:", length(CB), "\n")
-cat("Número de espécies C-C:", length(CC), "\n")
-cat("Número de espécies em ambos (C-B ∩ C-C):", length(overlap_SB_SC), "\n")
-
-#########Plotar
-grid.newpage()
-draw.pairwise.venn(
-  area1 = length(CB),
-  area2 = length(CC),
-  cross.area = length(overlap_CB_CC),
-  category = c("C-B", "C-C"),
-  lty = rep("blank", 2),
-  fill = c("grey40", "grey70"),
-  alpha = rep(0.5, 2),
-  cat.pos = c(0, 0),
-  cat.dist = rep(0.025, 2)
-)
-
-##############Salvar em PNG
-venn.diagram(
-  x = list(CB, CC),
-  category.names = c("C-B", "C-C"),
-  filename = "res/fig-diagr-venn_c.png",
-  height = 2000,
-  width = 2000,
-  resolution = 300,
-  lty = "blank",
-  fill = c("grey40", "grey70"),
-  alpha = 0.5
-)
-
-dev.off()
-
-```
-
 # Discussão
 
 Os habitats de ambientes de água doce estão entre os ecossistemas mais modificados do planeta, seja em função de atividades antrópicas, como o despejo inadequado de efluentes, a destruição e a degradação de habitat, ou pela introdução de espécies exóticas [@altindag2025; @marcelino2025; @pinto2006; @silva2020]. Neste contexto, torna-se essencial compreender e avaliar como a estrutura do habitat influencia a diversidade e composição da fauna de organismos aquáticos, como o zooplâncton, grupo conhecido como bioindicador de processos de poluição e eutrofização, uma vez que são essenciais para os serviços ecossistêmicos de ambientes de água doce [@marcelino2025; @santos2025].
@@ -3487,9 +3509,7 @@ Os resultados obtidos através da PCA evidenciaram uma clara diferenciação ent
 
 Ainda no período seco, algumas unidades, tanto do Barro Branco quanto do Caiana, estiveram associadas a variáveis como profundidade e largura, presença de pedras e vegetação submersa. Estas características, além do fluxo da água, são fatores determinantes para a caracterização de ambientes lóticos [@allan2007; @bonecker1998; @fulone2008]. Observou-se que os dados de profundidade e largura de ambos os riachos apresentaram variações reduzidas, como o esperado para riachos de primeira ordem, de acordo com a classificação de @strahler1952.
 
-A associação de algumas UAs ao pH, que variou entre ácido à levemente neutro, também merece destaque. Segundo [@duré2021], o pH é um fator que pode influenciar a comunidade zooplanctônica, uma vez que algumas espécies são mais sensíveis às suas variações, impactando a composição e o funcionamento da comunidade.
-
-No período chuvoso, a PCA revelou o rearranjo das UAs, o que evidenciou a influência da precipitação sobre a estrutura do habitat. Unidades do Barro Branco e do Caiana apresentaram associação à presença de lama, macrófitas, vegetação submersa, folhiço e detritos, indicando um aumento na entrada e no transporte de material alóctone. A precipitação pode influenciar diretamente o transporte e a introdução de materiais alóctones em ecossistemas aquáticos [@granjeiro2024], promovendo a heterogeneidade ambiental e criando condições favoráveis à ocorrência de organismos como o zooplâncton.
+A associação de algumas UAs ao pH, que variou entre ácido à levemente neutro, também merece destaque. Segundo [@duré2021], o pH é um fator que pode influenciar a comunidade zooplanctônica, uma vez que algumas espécies são mais sensíveis às suas variações, impactando a composição e o funcionamento da comunidade.No período chuvoso, a PCA revelou o rearranjo das UAs, o que evidenciou a influência da precipitação sobre a estrutura do habitat. Unidades do Barro Branco e do Caiana apresentaram associação à presença de lama, macrófitas, vegetação submersa, folhiço e detritos, indicando um aumento na entrada e no transporte de material alóctone. A precipitação pode influenciar diretamente o transporte e a introdução de materiais alóctones em ecossistemas aquáticos [@granjeiro2024], promovendo a heterogeneidade ambiental e criando condições favoráveis à ocorrência de organismos como o zooplâncton.
 
 A influência da vegetação ripária foi evidente no Barro Branco, especialmente nas UAs localizadas no interior da reserva. @beltrão2009 e @medeiros2008 apontam que elementos relacionados à vegetação ripária podem influenciar na estrutura do habitat, visto que favorece as comunidades aquáticas presentes nesses ecossistemas. É a vegetação ripária a responsável por adicionar diversidade de estruturas subaquáticas e marginais, criando micro-habitats que podem ser colonizados por diversas espécies de zooplâncton [@cyr1988; @margalef1983; @medeiros2008]. Sua remoção pode intensificar a erosão e a sedimentação, além de reduzir a disponibilidade de sombra ao longo do curso d’água.
 
@@ -3579,13 +3599,15 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 @fig-particao: Diversidade observada e esperada, particionada em um componente alfa e três componentes beta, expressa como porcentagem da riqueza total de espécies. Os números indicam a proporção de amostras aleatorizadas que contêm mais espécies do que a amostra observada para cada partição. α1: riqueza de espécies em subamostras; β1: diversidade beta entre subamostras; β2: diversidade beta entre conjuntos (pools) ou habitats dentro de um conjunto; e β3: diversidade beta entre os riachos.
 
-@fig-venn_s : Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) da REBIO Guaribas no período seco (S).
+@fig-venn_s: Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) no período seco (S).
 
-@fig-venn_c : Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) da REBIO Guaribas no período chuvoso (C).
+@fig-venn_c: Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) no período chuvoso (C).
 
 @tbl-hab_gttable_pt: Variáveis ambientais com valores médios por local de amostragem (mínimo-máximo) para os riachos Barro Branco e Caiana.
 
 @tbl-spp_gttable: Riqueza e frequência de ocorrência (FO%) do zooplâncton coletado durante o ciclo hidrológico de 2024.
+
+@tbl-fo_gttable: Frequência de ocorrência (FO%) dos táxons zooplanctônicos exclusivos e compartilhados entre os riachos Barro Branco e Caiana, nos períodos seco e chuvoso.
 
 @tbl-part_gttable: Partição aditiva expressa em valores percentuais a partir dos dados de riqueza de espécies. Os valores de significância P (0,05) indicam a proporção de amostras aleatórias contendo mais espécies do que a amostra observada para cada partição.
 
@@ -3641,14 +3663,6 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 <details>
 
-<summary>@fig-particao : Partição da diversidade</summary>
-
-![Partição da diversidade observada e esperada.](res/fig-painel_pt.rios.png){#fig-particao}
-
-</details>
-
-<details>
-
 <summary>@fig-venn_s : Diagrama de Venn do período seco</summary>
 
 ![Diagrama de Venn do período seco (S) dos riachos Barro Branco (B) e Caiana (C)](res/fig-diagr-venn_s.png){#fig-venn_s}
@@ -3662,6 +3676,15 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 ![Diagrama de Venn do período chuvoso (C) dos riachos Barro Branco (B) e Caiana (C)](res/fig-diagr-venn_c.png){#fig-venn_c}
 
 </details>
+
+<details>
+
+<summary>@fig-particao : Partição da diversidade</summary>
+
+![Partição da diversidade observada e esperada.](res/fig-painel_pt.rios.png){#fig-particao}
+
+</details>
+
 
 ## Tabelas {.unnumbered}
 
@@ -3684,6 +3707,17 @@ readRDS("res/gt-hab_gttable_pt_xlsx.rds")
 #| echo: false
 #| tbl-cap: "Tabela de riqueza e frequência de ocorrência de espécies."
 readRDS("res/gt-spp_gttable_xlsx.rds")
+```
+
+</details>
+
+<details>
+<summary>@tbl-fo_gttable: Tabela de F.O por riacho e período</summary>
+
+```{r tbl-fo_gttable}
+#| echo: false
+#| tbl-cap: "Tabela de F.O por riacho e período."
+readRDS("res/gt-FO_gttable_xlsx.rds")
 ```
 
 </details>
