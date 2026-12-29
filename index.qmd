@@ -600,11 +600,118 @@ m_hab_trns <- read.table("res/m_hab_trns_pt.csv",
 
 ## Variáveis ambientais
 
-Os dados ambientais referentes à qualidade da água, morfometria e estrutura do habitat mostraram variações nas unidades amostrais dos riachos Caiana e Barro Branco (@tbl-hab_gttable_pt). Os riachos apresentaram pH neutro a levemente ácido (5,1 a 6,9). A temperatura média variou entre 25,2 e 32,5 °C, com maior amplitude térmica registrada em P11, no Caiana. Em todas as UAs, as concentrações de oxigênio dissolvido foram superiores a 5,3 mg/L, com valor máximo registrado em P01 (8,1 mg/L). A condutividade apresentou maior variação no riacho Caiana, com valores entre 98,8 µS/cm (P08) e 223,0 µS/cm (P10) e turbidez entre 10,2 (P14) e 79,2 NTU (P07). No Barro Branco, a condutividade variou de 137,5 (P01 e P03) a 154,2 µS/cm (P04), enquanto a turbidez oscilou entre 4,9 (P02 e P03) a 21,5 NTU (P06). As velocidades médias da água foram baixas e semelhantes entre os riachos Caiana (0 a 0,41 m/s) e Barro Branco (0,04 a 0,26 m/s). Em relação à morfometria, a elevação das UAs variou entre 41,5 e 112,8 m, enquanto o declive oscilou entre 1,0 e 3,5%. A largura média dos pontos variou entre 1,1 e 19,5 m. O riacho Caiana registrou maiores profundidades, com máxima de 155,0 cm no P11. No Barro Branco, a profundidade máxima foi de 50,8 cm em P04.
+Quanto aos nutrientes (@tbl-nutri_gttable), a concentração média de amônia variou entre 49,2 e 243,7 µg/L, com o maior valor registrado no P06 do Barro Branco. O nitrito foi detectado apenas no riacho Caiana e variou entre 1,9 e 34,2 µg/L, com máximo em P15. O nitrato, por sua vez, apresentou valores superiores em todas as UAs do Caiana (166,4 a 2003,0 µg/L, com máximo no P09) do que em relação ao Barro Branco, que variou entre 5,5 e 18,8 µg/L (P04). O ortofosfato foi detectado apenas no P03 do Barro Branco (1,0 µg/L), enquanto no Caiana variou entre 4,0 e 32 µg/L (P11). Por fim, aos maiores valores de fósforo total foram registrados no P03, no Barro Branco (50,1 µg/L) e no P11, no Caiana (65,3 µg/L).
 
-O substrato no riacho Barro Branco foi composto majoritariamente por lama, variando de 36,7% (P05) a 100% (P01 e P02). Em contraste, areia foi o substrato predominante no Caiana, com valores entre 0,8% (P12) e 98,3% (P14). A presença de cascalho e rochas foi restrita a poucas unidades amostrais. A estrutura do habitat mostrou-se diversa entre os riachos, sobretudo no Barro Branco, onde foram observadas maiores proporções de macrófitas (0 a 17,9%), algas (0 a 19,2%) e vegetação submersa (5 a 10,8%). Neste riacho, a cobertura marginal variou entre 5 e 76,7%. Além disso, grama (0% em P05 e 27,1% em P04), liteira (3,5 a 18,3% em P06 e P04, respectivamente), massa de raiz (3,3 a 42,5% em P06 e P05, respectivamente) e detritos (8,3% em P01 e 30,8% em P06) apresentaram altas proporções. No Caiana, somente P07 apresentou cobertura vegetal elevada (83,3%), enquanto as proporções de grama (0% em P07, P08, P09, P14 e P15 a 39,2% em P11), liteira (2,5 a 8,3%, P11 e P15, respectivamente), massa de raiz (0,8 em P11 a 11,7% em P09 e P15) e detritos (4,2% em P11 e P14 e 25,8% em P08 e P12) foram baixas em todas as unidades amostrais.
+```{r GTTABLE_HAB_NUTRI}
+#| eval: false
+#| message: false
+#| warning: false
+#| results: false
+#| code-fold: true
+#| code-overflow: wrap
+#| code-summary: "Code: Nutrient table"
 
-```{r GTTABLE_HAB_EXCL}
+#TABELA DE NUTRIENTES----
+
+##ORGANIZANDO DADOS----
+
+dev.off()
+rm(list=ls(all=TRUE))
+cat("\014")
+
+t_nutri <- read.csv("res/t_nutri.csv",
+                    sep = ";", dec = ".",
+                    row.names = 1,
+                    header = TRUE,
+                    na.strings = NA)
+
+t_grps <- read.csv("res/t_grps.csv",
+                   sep = ";", dec = ".",
+                   row.names = 1,
+                   header = TRUE,
+                   na.strings = NA)
+
+nutri <- t_nutri
+
+library(dplyr)
+library(tidyr)
+t_grps <- t_grps[seq_len(nrow(nutri)), , drop = FALSE]
+m_trab <- nutri %>%
+  rename_with(~ gsub("_", ".", .))
+m <- m_trab %>%
+  group_by(PontoN = t_grps$PontoN) %>%
+  summarise(across(where(is.numeric),
+                   list(mean = mean, min = min, max = max)),
+            .groups = 'drop') %>%
+  pivot_longer(
+    cols = -c(PontoN),
+    names_to = c("Variable", ".value"),
+    names_sep = "_"
+  )
+
+m <- as.data.frame(m)
+colnames(m_trab)
+m_wide <- m %>%
+  mutate(stat_string = ifelse(Variable == c("Ammonia.NH3.ug.L"),
+                              paste0(round(mean, 1), " (", round(min, 1), "-", round(max, 1), ")"),
+                              paste0(round(mean, 1), " (", round(min, 1), "-", round(max, 1), ")"))) %>%
+  unite("Location", PontoN, sep = "_") %>%
+  select(Variable, Location, stat_string) %>%
+  pivot_wider(names_from = Location, values_from = stat_string)
+
+m_wide
+m_wide <- as.data.frame(m_wide)
+cols <- colnames(m_wide)
+col_order <- c(
+  "Variable",
+  cols[cols != "Variable"][
+    order(as.numeric(gsub("Ponto", "", cols[cols != "Variable"])))
+  ]
+)
+m_wide <- m_wide[, c(col_order)] #sequência das colunas
+m_wide
+
+# Salvado m_wide
+write.table(m_wide, "res/m_wide_nutri.txt",
+            sep = ";", dec = ".", #"\t",
+            row.names = TRUE,
+            quote = TRUE,
+            append = FALSE)
+m_wide_nutri <- read.table("res/m_wide_nutri.txt",
+                           sep = ";", dec = ".",
+                           row.names = 1,
+                           header = TRUE,
+                           na.strings = NA)
+
+# Exportando dados para Excel
+library(openxlsx)
+#write.xlsx(m_wide, file = "res/tabela de nutrientes.xlsx", rowNames = FALSE)
+#wb <- loadWorkbook("res/tabela de nutrientes.xlsx")
+#writeData(wb, sheet = "Sheet 1", x = m_wide_nutri)
+saveWorkbook(wb, "res/tabela de nutrientes.xlsx", overwrite = TRUE)
+
+# Tabela final ajustada no Excel
+library(readxl)
+nutri_gttable <- read_excel(
+  path  = "res/tabela de nutrientes.xlsx",
+  sheet = "tabela_final",
+  range = "A1:P7") #ajustar para o tamanho da tabela final 
+nutri_gttable
+library(gt)
+nutri_gttable <- gt(nutri_gttable)
+nutri_gttable <- sub_missing(nutri_gttable,
+                             columns = everything(), missing_text = "")
+nutri_gttable
+#gtsave(nutri_gttable, "res/gt-nutri_gttable_xlsx.html")
+#saveRDS(nutri_gttable, "res/gt-nutri_gttable_xlsx.rds")
+
+```
+
+A qualidade da água, morfometria e estrutura do habitat mostraram variações entre as unidades amostrais dos riachos Caiana e Barro Branco (@tbl-hab_gttable_pt). O pH variou de neutro a levemente ácido (5,1 a 6,9), e a temperatura média entre 25,2 e 32,5 °C, com maior amplitude térmica registrada em P11, no Caiana. Em todas as UAs, as concentrações de oxigênio dissolvido foram superiores a 5,3 mg/L, com valor máximo registrado em P01 (8,1 mg/L). A condutividade apresentou maior variação no riacho Caiana, com valores entre 98,8 µS/cm (P08) e 223,0 µS/cm (P10) e turbidez entre 10,2 (P14) e 79,2 NTU (P07). No Barro Branco, a condutividade variou de 137,5 (P01 e P03) a 154,2 µS/cm (P04), enquanto a turbidez oscilou entre 4,9 (P02 e P03) a 21,5 NTU (P06). A velocidade média da água foi baixa e semelhante entre os riachos Caiana (0 a 0,41 m/s) e Barro Branco (0,04 a 0,26 m/s). Em relação à morfometria, a elevação das UAs variou entre 41,5 e 112,8 m, enquanto o declive oscilou entre 1,0 e 3,5%. A largura média dos pontos variou entre 1,1 e 19,5 m. O Caiana registrou as maiores profundidades, com máxima de 155,0 cm no P11, enquanto no Barro Branco a máxima foi de 50,8 cm no P04.
+
+O substrato no riacho Barro Branco foi composto majoritariamente por lama, variando de 36,7% (P05) a 100% (P01 e P02). Em contraste, areia foi o substrato predominante no Caiana, com valores entre 0,8% (P12) e 98,3% (P14). A presença de cascalho e rochas foi restrita a poucas unidades amostrais. A estrutura do habitat mostrou-se diversa entre os riachos, sobretudo no Barro Branco, onde foram observadas maiores proporções de macrófitas (0 a 17,9%), algas (0 a 19,2%) e vegetação submersa (5 a 10,8%). Neste riacho, a cobertura marginal variou entre 5 e 76,7%. Além disso, grama (0% em P05 e 27,1% em P04), liteira (3,5 a 18,3% em P06 e P04, respectivamente), massa de raiz (3,3 a 42,5% em P06 e P05, respectivamente) e detritos (8,3% em P01 e 30,8% em P06) apresentaram altas proporções. No Caiana, somente P07 apresentou cobertura vegetal elevada (83,3%), enquanto as proporções de grama (0% em P07, P08, P09, P14 e P15 a 39,2% em P11), liteira (2,5 a 8,3%, P11 e P15, respectivamente), massa de raiz (0,8 em P11 a 11,7% em P09 e P15) e detritos (4,2% em P11 e P14 e 25,8% em P08 e P12) foram baixas em todas as UAs.
+
+```{r GTTABLE_HAB}
 #| eval: false
 #| message: false
 #| warning: false
@@ -3603,6 +3710,8 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 @fig-venn_c: Diagrama de Venn indicando o número de espécies compartilhadas e exclusivas representados a partir dos componentes de diversidade alfa (α) dos riachos Barro Branco (B) e Caiana (C) no período chuvoso (C).
 
+@tbl-nutri_gttable: Concentração de nutrientes (μg L⁻¹) com valores médios por local de amostragem (mínimo–máximo) nos riachos estudados.
+
 @tbl-hab_gttable_pt: Variáveis ambientais com valores médios por local de amostragem (mínimo-máximo) para os riachos Barro Branco e Caiana.
 
 @tbl-spp_gttable: Riqueza e frequência de ocorrência (FO%) do zooplâncton coletado durante o ciclo hidrológico de 2024.
@@ -3687,6 +3796,18 @@ Este trabalho utilizou a ferramenta de IAGen ChatGPT, versão GPT-6, com a final
 
 
 ## Tabelas {.unnumbered}
+
+<details>
+
+<summary>@tbl-nutri_gttable: Tabela de nutrientes</summary>
+
+```{r, tbl-nutri_gttable}
+#| echo: false
+#| tbl-cap: "Tabela de nutrientes."
+readRDS("res/gt-nutri_gttable_xlsx.rds")
+```
+
+</details>
 
 <details>
 <summary>@tbl-hab_gttable_pt: Tabela de dados ambientais</summary>
